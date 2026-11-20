@@ -40,7 +40,7 @@
           <strong>Play Store version:</strong> It signs in to the Labform server in the EU with a random Labform ID,
           without a name and without an email address. The AI features of Labform Pro run through this server, and so do
           an account with an end-to-end encrypted cloud backup that only you can read (if you want one), the invitations
-          under “Invite friends” and, if you turn them on, usage statistics and crash reports without health values. The RevenueCat service
+          under “Invite friends” and, if you turn them on, usage statistics, crash reports without health values and “Share with friends” (ranks among friends, not end-to-end encrypted). The RevenueCat service
           checks whether you have Labform Pro (see “Labform Pro”).
         </li>
       </ul>
@@ -233,32 +233,37 @@
 
       <h2>Account and cloud backup (optional, Play Store version)</h2>
       <p>
-        Under “Settings › Cloud backup” you can create an account and set up a cloud backup, free of charge, for example for
-        switching phones.
+        Under “Settings › Account and cloud backup” you can create an account and turn on a cloud backup, free of charge,
+        for example for switching phones. The app also works without an account.
       </p>
       <p>
-        <strong>Account:</strong> For this, you enter your email address. The server sends you a code to confirm it; on a
-        new phone, you sign in the same way. The code is sent on the controller’s behalf by the email service Mailgun
-        (Mailgun Technologies, Inc., USA) through its servers in the EU; access from the USA is based on the European
-        Commission’s standard contractual clauses (Art. 46(2)(c) GDPR). The Labform server stores your email address with
-        your Labform ID.
+        <strong>Account:</strong> For this, you enter your email address and a password. The server sends you a code to
+        confirm the email address; on a new phone, you sign in with email address and password. If you forget the password,
+        the server sends you a code to set a new one. The codes are sent on the controller’s behalf by the email service of
+        IONOS (IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany) through its servers in Germany. The Labform server
+        stores your email address with your Labform ID. <strong>Your password never leaves your phone:</strong> on the phone,
+        the app derives two independent values from it (PBKDF2-SHA256 with 600,000 rounds, then HKDF-SHA256). It sends only
+        one of them to the server as the sign-in password, which the server stores only as a hash, like any password; neither
+        your password nor the second value can be computed from it.
       </p>
       <p>
         <strong>End-to-end encryption:</strong> The app encrypts the backup on your phone before it is uploaded
-        (AES-256-GCM), with a random key. It encrypts this key twice: with your backup password and with your recovery key.
-        The server holds only the encrypted backup (the newest and the previous one) and the two encrypted versions of the
-        key. Your password and your recovery key never leave your phone, and the key leaves it only encrypted. No one but you
-        can read the backup, not even the controller or Supabase. If you lose both your password and your recovery key, the
-        backup can no longer be opened. If you change the password or the recovery key, the app encrypts the backup with a
-        new key; after that, the old password and the old recovery key no longer open it.
+        (AES-256-GCM), with a random key. It encrypts this key twice: with the second value from your password and with your
+        emergency key. The server holds only the encrypted backup (the newest and the previous one) and the two encrypted
+        versions of the key. Your password and your emergency key never leave your phone, and the key leaves it only
+        encrypted. No one but you can read the backup, not even the controller or Supabase. The app offers you the emergency
+        key after you create the account; you can create a new one in the settings later. If you forget your password and do
+        not have the emergency key, the cloud backup can no longer be opened: when you set a new password, the app deletes it
+        after your confirmation and starts over; the data on your phone stays.
       </p>
       <p>
         The backup contains the same as a backup file, that is, your entries and health values, without lab report or progress photos.
         The app backs up automatically when something has changed, at most once every 12 hours, after an import and when you
         tap “Back up now”. The legal basis is providing the feature you set up (Art. 6(1)(b) GDPR) and, for the health
-        data in it, your explicit consent (Art. 9(2)(a) GDPR), which you give with “Consent and continue” when you set it up
+        data in it, your explicit consent (Art. 9(2)(a) GDPR), which you give with “Consent and turn on” when you turn it on
         or with “Consent and restore” on a new phone; the app stores it with the date and shows it under “Settings › Privacy”.
-        You withdraw it by deleting the data on the server (see below). “Sign out” ends the sign-in on this phone and stops
+        You withdraw it with “Turn off cloud backup” (the backup on the server is deleted, the account stays) or by deleting
+        the data on the server (see below). “Sign out” ends the sign-in on this phone and stops
         the automatic backup; the account and backup stay on the server until you delete them.
       </p>
 
@@ -338,13 +343,47 @@
         ID, so that this person still gets their month.
       </p>
 
+      <h2>Share with friends (optional, Play Store version)</h2>
+      <p>
+        Under “Ranks › Friends” you can compare your ranks with friends, see leaderboards among friends only and start
+        challenges over 4 weeks. This needs an account with an email address, an age of 16 or older and your own consent
+        (“Agree and share”); the app stores the version of the consent text on the phone and on the server. There is no
+        public profile and no search: friends are only added when you give each other your 8-character friend code and the
+        request is confirmed. You type the code, open it from an invite link (labform.de/einladen) or scan your friend’s QR
+        code; the camera reads the QR code right on the phone as with the barcode scanner (see “Foods and barcodes”), and
+        camera images are neither stored nor sent. With “New code” you get a new code at any time; the old one stops working.
+      </p>
+      <p>
+        <strong>What the server stores and your confirmed friends see:</strong> your display name (freely chosen, 3–20
+        characters), your overall rank, for the exercises you choose (at first the core lifts with a rank) points, rank and
+        your best estimated 1RM, how many workouts, records and rank-ups you had in the current week, your total number of
+        workouts and a short list of your records and rank-ups of the last 14 days (exercise, day, rank). It also stores your
+        friend code, your friendships and requests, blocks, your applause (👏) on your friends’ entries, your challenges with
+        the value for their goal when you joined and at the end, and reports of display names (“Report”: who reported whom,
+        the reported name, the reason). In a challenge, the other participants see your display name and your value for its
+        goal, even if you are not friends. <strong>Never shared:</strong> body weight, lab values, photos, nutrition, vitals
+        and notes. The app computes the points on the phone and only sends the finished numbers.
+      </p>
+      <p>
+        <strong>Not end-to-end encrypted:</strong> unlike the cloud backup, these values are stored readable on the Labform
+        server at Supabase in the EU (see “The Labform server”), encrypted in transit and at rest. The database lets only you and your
+        confirmed friends read them; anyone you block no longer sees anything of yours.
+      </p>
+      <p>
+        The legal basis is your consent (Art. 6(1)(a) GDPR). You withdraw it with “Stop sharing”: the server then immediately
+        deletes your profile, shared values, friendships, requests, blocks, your applause and your challenges (those you
+        started, for all participants). If you remove a friend, they stop seeing your values at once. Your reports are kept
+        for 12 months for review. Deleting your data on the server deletes all of it.
+      </p>
+
       <h2>Delete data on the server</h2>
       <p>
-        In the app: “Settings › Cloud backup › Delete account and cloud data” (with an account) or “Delete data on the
+        In the app: “Settings › Account and cloud backup › Delete account and cloud data” (with an account) or “Delete data on the
         server” (without an account). After you have typed “DELETE”, the server immediately deletes everything linked to your
         Labform ID: the cloud backup, the account with the email address, the usage statistics, the crash reports, the AI reports, the counters of the AI
-        features, your invite code, the code you redeemed and the months your invitations have earned you, and the Labform
-        ID itself, and your consent to the cloud backup counts as withdrawn. The data on your phone stays; the app carries
+        features, your invite code, the code you redeemed and the months your invitations have earned you, everything you
+        shared with friends, and the Labform ID itself, and your consents to the cloud backup and to sharing with friends
+        count as withdrawn. The data on your phone stays; the app carries
         on with a new Labform ID. Supabase’s logs expire after 7 days at most. You cancel a Labform Pro subscription
         separately in the Play Store.
       </p>
@@ -465,6 +504,7 @@
         <li>Usage statistics: 13 months, or earlier with “Delete data on the server”.</li>
         <li>Crash reports: 90 days on the Labform server, or earlier with “Delete data on the server”; on the phone until they are sent or you turn the switch off.</li>
         <li>AI reports (“Report content”): 12 months on the Labform server, or earlier with “Delete data on the server”; on the phone until they are sent, at most 20.</li>
+        <li>Sharing with friends (profile, shared values, friendships, applause, challenges): until you stop sharing or delete the data on the server. Reports of display names: 12 months. The counters of code entries (at most 20 a day): 31 days.</li>
         <li>Invitations (your code, who invited whom, the times, the status of the free months and the months your invitations have earned you): until you delete the data on the server; with a Labform ID without an account, at the latest 12 months after the last sign-in. The counters of redemption attempts: 31 days.</li>
         <li>Invite referrer on the phone: only the note that it has been read; a code from it for at most 7 days, until it is redeemed.</li>
         <li>Supabase logs: at most 7 days.</li>
@@ -476,7 +516,7 @@
       <p>
         You have the rights under Art. 15 to 21 GDPR: access, rectification, erasure, restriction of processing, data
         portability and objection. Because your entries are on your phone, you can view, change, export and delete them
-        yourself in the app; you delete the data on the Labform server under “Settings › Cloud backup”. For emails you have
+        yourself in the app; you delete the data on the Labform server under “Settings › Account and cloud backup”. For emails you have
         sent and for your data on the Labform server and at RevenueCat, write to <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> with your Labform ID
         (Settings › Labform Pro › Copy Labform ID). You can withdraw a consent at any time (Art. 7(3) GDPR); what happened
         before the withdrawal remains lawful.

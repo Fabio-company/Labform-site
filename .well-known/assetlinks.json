@@ -1,0 +1,24 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.amini.formkurve",
+      "sha256_cert_fingerprints": [
+        "REPLACE_PLAY_APP_SIGNING_SHA256",
+        "56:2D:7E:B5:67:BA:09:6D:55:AB:26:2D:4A:6A:28:A5:89:B6:50:91:0B:D6:47:A7:CB:84:C4:69:C8:C4:AB:84"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.amini.formkurve.storetest",
+      "sha256_cert_fingerprints": [
+        "56:2D:7E:B5:67:BA:09:6D:55:AB:26:2D:4A:6A:28:A5:89:B6:50:91:0B:D6:47:A7:CB:84:C4:69:C8:C4:AB:84",
+        "77:E9:2E:12:E0:31:6D:46:36:1C:FD:3A:67:5D:29:37:86:24:AA:B9:7F:ED:2B:AB:E2:31:5C:64:FD:54:A7:33"
+      ]
+    }
+  }
+]

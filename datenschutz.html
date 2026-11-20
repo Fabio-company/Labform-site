@@ -39,8 +39,8 @@
           <strong>Version aus dem Play Store:</strong> Sie meldet sich beim Labform-Server in der EU mit einer zufälligen
           Labform-ID an, ohne Namen und ohne E-Mail-Adresse. Über ihn laufen die KI-Funktionen von Labform Pro, auf
           Wunsch ein Konto mit einer Ende-zu-Ende-verschlüsselten Cloud-Sicherung, die nur du lesen kannst, die
-          Einladungen unter „Freunde einladen“ und, wenn du sie einschaltest, eine Nutzungsstatistik und Absturzberichte
-          ohne Gesundheitswerte. Ob du Labform Pro hast, prüft der Dienst RevenueCat (siehe „Labform Pro“).
+          Einladungen unter „Freunde einladen“ und, wenn du sie einschaltest, eine Nutzungsstatistik, Absturzberichte
+          ohne Gesundheitswerte und „Mit Freunden teilen“ (Ränge unter Freunden, nicht Ende-zu-Ende verschlüsselt). Ob du Labform Pro hast, prüft der Dienst RevenueCat (siehe „Labform Pro“).
         </li>
       </ul>
       <p>Labform zeigt keine Werbung und enthält keine Werbe- oder Analysedienste anderer Firmen.</p>
@@ -245,35 +245,40 @@
 
       <h2>Konto und Cloud-Sicherung (freiwillig, Version aus dem Play Store)</h2>
       <p>
-        Unter „Einstellungen › Cloud-Sicherung“ kannst du ein Konto anlegen und eine Cloud-Sicherung einrichten, kostenlos,
-        etwa für einen Handywechsel.
+        Unter „Einstellungen › Konto und Cloud-Sicherung“ kannst du ein Konto erstellen und eine Cloud-Sicherung
+        einschalten, kostenlos, etwa für einen Handywechsel. Die App funktioniert auch ohne Konto.
       </p>
       <p>
-        <strong>Konto:</strong> Dafür gibst du deine E-Mail-Adresse an. Der Server schickt dir einen Code, mit dem du sie
-        bestätigst; auf einem neuen Handy meldest du dich genauso an. Den Code verschickt im Auftrag des Verantwortlichen der
-        Mail-Dienst Mailgun (Mailgun Technologies, Inc., USA) über seine Server in der EU; Grundlage für Zugriffe aus den
-        USA sind die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Der Labform-Server speichert
-        deine E-Mail-Adresse zu deiner Labform-ID.
+        <strong>Konto:</strong> Dafür gibst du deine E-Mail-Adresse und ein Passwort an. Der Server schickt dir einen Code,
+        mit dem du die E-Mail-Adresse bestätigst; auf einem neuen Handy meldest du dich mit E-Mail-Adresse und Passwort an.
+        Hast du das Passwort vergessen, schickt dir der Server einen Code, mit dem du ein neues festlegst. Die Codes
+        verschickt im Auftrag des Verantwortlichen der E-Mail-Dienst von IONOS (IONOS SE, Elgendorfer Str. 57, 56410
+        Montabaur) über seine Server in Deutschland. Der Labform-Server speichert deine E-Mail-Adresse zu deiner Labform-ID.
+        <strong>Dein Passwort verlässt dein Handy nie:</strong> Die App berechnet daraus auf dem Handy (PBKDF2-SHA256 mit
+        600.000 Runden, dann HKDF-SHA256) zwei voneinander unabhängige Werte. Nur den einen schickt sie als Anmeldepasswort
+        an den Server, der ihn wie jedes Passwort nur als Hash speichert; aus ihm lässt sich weder dein Passwort noch der
+        zweite Wert berechnen.
       </p>
       <p>
         <strong>Ende-zu-Ende-Verschlüsselung:</strong> Die App verschlüsselt die Sicherung auf deinem Handy, bevor sie
-        hochgeladen wird (AES-256-GCM), mit einem zufälligen Schlüssel. Diesen Schlüssel verschlüsselt sie zweimal: mit
-        deinem Sicherungspasswort und mit deinem Wiederherstellungsschlüssel. Auf dem Server liegen nur die verschlüsselte
+        hochgeladen wird (AES-256-GCM), mit einem zufälligen Schlüssel. Diesen Schlüssel verschlüsselt sie zweimal: mit dem
+        zweiten Wert aus deinem Passwort und mit deinem Notfallschlüssel. Auf dem Server liegen nur die verschlüsselte
         Sicherung (die neueste und die vorherige) und die beiden verschlüsselten Fassungen des Schlüssels. Dein Passwort und
-        dein Wiederherstellungsschlüssel verlassen dein Handy nie, der Schlüssel nur verschlüsselt. Niemand außer dir kann
-        die Sicherung lesen, auch nicht der Verantwortliche oder Supabase. Verlierst du Passwort und
-        Wiederherstellungsschlüssel, lässt sich die Sicherung nicht mehr öffnen. Änderst du das Passwort oder den
-        Wiederherstellungsschlüssel, verschlüsselt die App die Sicherung mit einem neuen Schlüssel; das bisherige Passwort
-        und der bisherige Wiederherstellungsschlüssel öffnen sie danach nicht mehr.
+        dein Notfallschlüssel verlassen dein Handy nie, der Schlüssel nur verschlüsselt. Niemand außer dir kann die
+        Sicherung lesen, auch nicht der Verantwortliche oder Supabase. Den Notfallschlüssel bietet dir die App nach dem
+        Erstellen des Kontos an; du kannst ihn später in den Einstellungen neu erstellen. Vergisst du dein Passwort und hast
+        den Notfallschlüssel nicht, lässt sich die Cloud-Sicherung nicht mehr öffnen: Beim Festlegen eines neuen Passworts
+        löscht die App sie nach deiner Bestätigung und beginnt neu; die Daten auf deinem Handy bleiben.
       </p>
       <p>
         Die Sicherung enthält dasselbe wie eine Sicherung als Datei, also deine Einträge und Gesundheitswerte, ohne
         Befund- und Fortschrittsfotos. Die App sichert automatisch, wenn sich etwas geändert hat, höchstens alle 12 Stunden, nach einem Import
         und wenn du „Jetzt sichern“ tippst. Rechtsgrundlage ist die Bereitstellung der Funktion, die du einrichtest (Art. 6
         Abs. 1 lit. b DSGVO), und für die Gesundheitsdaten darin deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a
-        DSGVO), die du mit „Einwilligen und weiter“ beim Einrichten oder mit „Einwilligen und wiederherstellen“ auf einem
-        neuen Handy gibst; die App speichert sie mit Datum und zeigt sie unter „Einstellungen › Datenschutz“. Du widerrufst
-        sie, indem du die Daten auf dem Server löschst (siehe unten). „Abmelden“ beendet die Anmeldung auf diesem Handy und
+        DSGVO), die du mit „Einwilligen und einschalten“ beim Einschalten oder mit „Einwilligen und wiederherstellen“ auf
+        einem neuen Handy gibst; die App speichert sie mit Datum und zeigt sie unter „Einstellungen › Datenschutz“. Du
+        widerrufst sie mit „Cloud-Sicherung ausschalten“ (die Sicherung auf dem Server wird gelöscht, das Konto bleibt) oder
+        indem du die Daten auf dem Server löschst (siehe unten). „Abmelden“ beendet die Anmeldung auf diesem Handy und
         stoppt die automatische Sicherung; Konto und Sicherung bleiben auf dem Server, bis du sie löschst.
       </p>
 
@@ -354,14 +359,50 @@
         dessen Eintrag ohne deine Labform-ID, damit diese Person ihren Monat noch bekommt.
       </p>
 
+      <h2>Mit Freunden teilen (freiwillig, Version aus dem Play Store)</h2>
+      <p>
+        Unter „Ränge › Freunde“ kannst du deine Ränge mit Freunden vergleichen, Ranglisten nur unter Freunden sehen und
+        Challenges über 4 Wochen starten. Das gibt es nur mit einem Konto mit E-Mail-Adresse, ab 16 Jahren und erst nach
+        deiner eigenen Einwilligung („Einwilligen und teilen“); die App speichert die Version des Einwilligungstextes auf dem
+        Handy und auf dem Server. Es gibt kein öffentliches Profil und keine Suche: Freunde kommen nur dazu, wenn ihr euch
+        euren 8-stelligen Freundescode gebt und die Anfrage bestätigt wird. Den Code gibst du ein, öffnest ihn über einen
+        Einladungslink (labform.de/einladen) oder scannst den QR-Code deines Freundes; den QR-Code liest die Kamera direkt
+        auf dem Handy wie beim Barcode-Scanner (siehe „Lebensmittel und Barcodes“), Kamerabilder werden weder gespeichert
+        noch gesendet. Mit „Code erneuern“ bekommst du jederzeit einen neuen Code; der alte funktioniert dann nicht mehr.
+      </p>
+      <p>
+        <strong>Was der Server speichert und deine bestätigten Freunde sehen:</strong> deinen Anzeigenamen (frei gewählt, 3–20
+        Zeichen), deinen Gesamtrang, für die Übungen, die du auswählst (anfangs die Grundübungen mit Rang), Punkte, Rang und
+        dein bestes geschätztes 1RM, wie viele Trainings, Rekorde und Rangaufstiege du in der laufenden Woche hattest, die Zahl
+        deiner Trainings insgesamt und eine kurze Liste deiner Rekorde und Aufstiege der letzten 14 Tage (Übung, Tag, Rang).
+        Dazu speichert er deinen Freundescode, deine Freundschaften und Anfragen, Blockierungen, deinen Applaus (👏) zu
+        Einträgen deiner Freunde, deine Challenges mit dem Wert zu ihrem Ziel bei deinem Beitritt und am Ende, und Meldungen
+        von Anzeigenamen („Melden“: wer wen gemeldet hat, der gemeldete Name, der Grund). In einer Challenge sehen die anderen
+        Teilnehmer deinen Anzeigenamen und deinen Wert für das Ziel, auch wenn ihr nicht befreundet seid.
+        <strong>Nie geteilt werden</strong> Körpergewicht, Blutwerte, Fotos, Ernährung, Vitalwerte und Notizen: Die App
+        berechnet die Punkte auf dem Handy und schickt nur die fertigen Zahlen.
+      </p>
+      <p>
+        <strong>Nicht Ende-zu-Ende verschlüsselt:</strong> Anders als die Cloud-Sicherung liegen diese Werte lesbar auf dem
+        Labform-Server bei Supabase in der EU (siehe „Der Labform-Server“), verschlüsselt übertragen und gespeichert. Die Datenbank lässt sie
+        nur dich und deine bestätigten Freunde lesen; wer blockiert ist, sieht nichts mehr von dir.
+      </p>
+      <p>
+        Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du widerrufst sie mit „Teilen beenden“: Dann
+        löscht der Server sofort dein Profil, deine geteilten Werte, Freundschaften, Anfragen, Blockierungen, deinen Applaus
+        und deine Challenges (die du gestartet hast, für alle Teilnehmer). Entfernst du einen Freund, sieht er deine Werte
+        sofort nicht mehr. Deine Meldungen bleiben 12 Monate für die Prüfung. Mit dem Löschen der Daten auf dem Server
+        geht alles davon.
+      </p>
+
       <h2>Daten auf dem Server löschen</h2>
       <p>
-        In der App: „Einstellungen › Cloud-Sicherung › Konto und Cloud-Daten löschen“ (mit Konto) oder „Daten auf dem
+        In der App: „Einstellungen › Konto und Cloud-Sicherung › Konto und Cloud-Daten löschen“ (mit Konto) oder „Daten auf dem
         Server löschen“ (ohne Konto). Nachdem du „LÖSCHEN“ eingetippt hast, löscht der Server sofort alles zu deiner
         Labform-ID: die Cloud-Sicherung, das Konto mit der E-Mail-Adresse, die Statistik, die Absturzberichte, die KI-Meldungen, die Zähler der KI-Funktionen,
-        deinen Einladungscode, den Code, den du eingelöst hast, und die Monate, die dir deine Einladungen gebracht haben, und
-        die Labform-ID selbst, und deine Einwilligung zur
-        Cloud-Sicherung gilt als widerrufen. Die Daten auf deinem Handy bleiben; die App macht mit einer neuen Labform-ID
+        deinen Einladungscode, den Code, den du eingelöst hast, und die Monate, die dir deine Einladungen gebracht haben,
+        alles, was du mit Freunden geteilt hast, und die Labform-ID selbst, und deine Einwilligungen zur
+        Cloud-Sicherung und zum Teilen mit Freunden gelten als widerrufen. Die Daten auf deinem Handy bleiben; die App macht mit einer neuen Labform-ID
         weiter. Die Protokolle von Supabase laufen nach höchstens 7 Tagen ab. Ein Abo von Labform Pro kündigst du getrennt
         im Play Store.
       </p>
@@ -489,6 +530,7 @@
         <li>Absturzberichte: auf dem Labform-Server 90 Tage, früher mit „Daten auf dem Server löschen“; auf dem Handy, bis sie gesendet sind oder du den Schalter ausschaltest.</li>
         <li>KI-Meldungen („Inhalt melden“): auf dem Labform-Server 12 Monate, früher mit „Daten auf dem Server löschen“; auf dem Handy, bis sie gesendet sind, höchstens 20.</li>
         <li>Einladungen (dein Code, wer wen eingeladen hat, die Zeitpunkte, der Stand der geschenkten Monate und die Monate, die dir deine Einladungen gebracht haben): bis du die Daten auf dem Server löschst; mit einer Labform-ID ohne Konto spätestens 12 Monate nach der letzten Anmeldung. Die Zähler der Einlöse-Versuche: 31 Tage.</li>
+        <li>Mit Freunden teilen (Profil, geteilte Werte, Freundschaften, Applaus, Challenges): bis du das Teilen beendest oder die Daten auf dem Server löschst. Meldungen von Anzeigenamen: 12 Monate. Die Zähler der Code-Eingaben (höchstens 20 am Tag): 31 Tage.</li>
         <li>Einladungs-Referrer auf dem Handy: nur der Vermerk, dass er gelesen wurde; ein Code daraus höchstens 7 Tage, bis er eingelöst ist.</li>
         <li>Protokolle von Supabase: höchstens 7 Tage.</li>
         <li>Mails mit Feedback oder Fehlerberichten: bis sie für die Verbesserung der App nicht mehr gebraucht werden.</li>
@@ -500,7 +542,7 @@
         Du hast die Rechte aus Art. 15 bis 21 DSGVO: Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
         Datenübertragbarkeit und Widerspruch. Weil deine Einträge auf deinem Handy liegen, kannst du sie in der App selbst
         ansehen, ändern, exportieren und löschen; die Daten auf dem Labform-Server löschst du unter „Einstellungen ›
-        Cloud-Sicherung“. Zu Mails, die du geschickt hast, zu deinen Daten auf dem Labform-Server und bei RevenueCat schreib
+        Konto und Cloud-Sicherung“. Zu Mails, die du geschickt hast, zu deinen Daten auf dem Labform-Server und bei RevenueCat schreib
         an <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->, mit deiner Labform-ID (Einstellungen › Labform Pro › Labform-ID kopieren). Eine
         Einwilligung kannst du jederzeit widerrufen (Art. 7 Abs. 3 DSGVO); was bis zum Widerruf geschah, bleibt rechtmäßig.
       </p>
