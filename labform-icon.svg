@@ -1,0 +1,10 @@
+<!--
+  Labform app icon: the curve of the welcome screen (#9D5CFF) with its end dot on #121212, no letters.
+  Same coordinates as the adaptive icon's vector foreground (android/app/src/main/res/drawable/ic_launcher_foreground.xml);
+  the view box is the part of the 108 dp adaptive icon a launcher shows. `npm run icons` renders it to assets/logo.png.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="18 18 72 72">
+  <rect x="18" y="18" width="72" height="72" fill="#121212" />
+  <path d="M31.5 65.61 C41.1 65.61 44.4 56.43 53.1 55.89 S66.3 44.55 76.5 42.39" fill="none" stroke="#9D5CFF" stroke-width="7" stroke-linecap="round" />
+  <circle cx="76.5" cy="42.39" r="7.5" fill="#F2F0F7" />
+</svg>

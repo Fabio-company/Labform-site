@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datenschutzerklärung – Labform</title>
+    <meta name="description" content="Wie Labform mit deinen Daten umgeht: auf deinem Handy, auf dem Labform-Server und bei der KI." />
+    <link rel="icon" href="labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="index.html"><img src="labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+        <a class="lang" href="en/privacy.html" hreflang="en" lang="en">English</a>
+      </header>
+
+      <!-- The part between privacy:start and privacy:end is also the page inside the app (public/privacypolicy.html).
+           Change it only here, then run `npm run privacy:sync`; a unit test fails while both differ.
+           Inside it only https: links: the screen Health Connect shows opens neither mailto: nor relative links. -->
+      <main class="doc">
+      <!-- privacy:start -->
+      <h1>Datenschutzerklärung</h1>
+      <p class="draft">Entwurf ohne juristische Prüfung – vor Veröffentlichung juristisch prüfen</p>
+      <p class="meta">Labform für Android, Stand: 15. November 2026 (Version 1.2.1)</p>
+
+      <h2>Kurz gesagt</h2>
+      <p>
+        Was du in Labform einträgst, speichert die App auf deinem Handy. Labform gibt es in zwei Ausgaben: als Testversion
+        (Beta), die Tester direkt erhalten, und im Google Play Store mit dem Abo Labform Pro.
+      </p>
+      <ul>
+        <li>
+          <strong>Testversion:</strong> kein Konto, kein Server. Deine Einträge verlassen das Handy nur, wenn du es
+          auslöst: bei den freiwilligen KI-Funktionen mit deinem eigenen Gemini-Schlüssel, wenn du eine Sicherung teilst
+          oder wenn du Feedback oder einen Fehlerbericht per Mail schickst.
+        </li>
+        <li>
+          <strong>Version aus dem Play Store:</strong> Sie meldet sich beim Labform-Server in der EU mit einer zufälligen
+          Labform-ID an, ohne Namen und ohne E-Mail-Adresse. Über ihn laufen die KI-Funktionen von Labform Pro, auf
+          Wunsch ein Konto mit einer Ende-zu-Ende-verschlüsselten Cloud-Sicherung, die nur du lesen kannst, die
+          Einladungen unter „Freunde einladen“ und, wenn du sie einschaltest, eine Nutzungsstatistik und Absturzberichte
+          ohne Gesundheitswerte. Ob du Labform Pro hast, prüft der Dienst RevenueCat (siehe „Labform Pro“).
+        </li>
+      </ul>
+      <p>Labform zeigt keine Werbung und enthält keine Werbe- oder Analysedienste anderer Firmen.</p>
+
+      <h2>Verantwortlicher</h2>
+      <p>
+        <!-- owner:name -->Fabio Amini<!-- /owner:name --><br />
+        <!-- owner:address --><span class="placeholder">[ANSCHRIFT – vor Veröffentlichung eintragen]</span><!-- /owner:address --><br />
+        E-Mail: <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->
+      </p>
+
+      <h2>Daten auf deinem Handy</h2>
+      <p>
+        Labform speichert im Speicher der App deine Trainings (mit deinen Antworten zu Muskelkater, Gelenken und „Heute
+        nicht mein Tag“), dein Gewicht und deine Körperwerte, deine Körpermaße und
+        Fortschrittsfotos, deine Vitals (Ruhepuls,
+        Blutdruck, Schlaf, HRV, Puls, Sauerstoffsättigung, Schritte, Kalorien und mehr), Trainings deiner Uhr, deine Checkliste
+        mit deinen Tageszielen, dein Ernährungstagebuch (Mahlzeiten mit Lebensmitteln, Mengen und Nährwerten, Schnell-Einträge,
+        Wasser), eigene Lebensmittel, Rezepte, gespeicherte Mahlzeiten und Favoriten, deine Angaben über dich (Geschlecht,
+        Geburtsjahr, Größe; für Trainingsplan, Ernährungsziele und Referenzwerte), deine Ernährungsziele, Produkte, die Open Food Facts geliefert hat (siehe „Lebensmittel und
+        Barcodes“), Befunde mit ihren Werten und Fotos, deine Wochenberichte, deine Einwilligungen
+        und Einstellungen. Deinen Gemini-Schlüssel (nur Testversion) legt die App im geschützten Speicher von Android ab.
+        In der Version aus dem Play Store merkt sie sich außerdem die Anmeldung beim Labform-Server, den zuletzt bekannten
+        Stand deines Abos mit deiner Labform-ID, damit Labform Pro auch ohne Internet funktioniert, ob sie den
+        Einladungs-Referrer von Google Play schon gelesen hat (siehe „Freunde einladen“), Absturzberichte, die noch nicht
+        gesendet sind (siehe „Absturzberichte“), und, wenn du die
+        Cloud-Sicherung eingerichtet hast, deren Schlüssel im geschützten Speicher von Android. Die automatische
+        Android-Sicherung ist ausgeschaltet; in eine Cloud kommen deine Daten nur mit der Cloud-Sicherung von Labform, wenn
+        du sie einrichtest.
+      </p>
+      <p>
+        Der Verantwortliche erhält diese Daten nicht. Sie bleiben gespeichert, bis du sie in der App löschst oder die App
+        deinstallierst. Eine Sicherung oder einen CSV-Export legt die App nur an, wenn du es willst, und gibt die Datei über
+        das Teilen-Menü von Android dorthin, wohin du sie schickst. Fortschrittsfotos kommen nur in eine Sicherung, wenn du
+        sie beim Exportieren mitnimmst; Befundfotos nie.
+      </p>
+      <p>
+        Schaltest du „Fotos sperren“ ein, öffnen sich deine Fortschrittsfotos erst nach der Entsperrung deines Handys
+        (Fingerabdruck, Gesicht oder PIN, Muster, Passwort). Das prüft Android; Labform erfährt nur, ob es geklappt hat.
+        Biometrische Daten sieht Labform nicht und speichert oder sendet sie nicht, sie verlassen dein Handy nie. Solange
+        die Fotos entsperrt sind, verhindert Labform Bildschirmfotos davon.
+      </p>
+      <p>
+        Importierst du deinen Gewichtsverlauf aus einer Datei (etwa dem Export von Samsung Health oder der App deiner
+        Waage), wählst du die Datei selbst in der Dateiauswahl von Android. Labform liest sie nur auf deinem Handy und
+        übernimmt daraus nur Datum, Uhrzeit, Gewicht und Körperfett; die Datei selbst speichert es nicht und lädt sie
+        nirgends hoch.
+      </p>
+
+      <h2>Health Connect</h2>
+      <p>
+        Wenn du Health Connect verbindest, liest Labform diese Werte, nur lesend, etwa von deiner Uhr oder deiner Waage:
+      </p>
+      <ul>
+        <li>Körper: Gewicht, Körperfett, Grundumsatz</li>
+        <li>Schlaf und Erholung: Schlaf, Ruhepuls, Herzfrequenzvariabilität (HRV), Sauerstoffsättigung, Atemfrequenz</li>
+        <li>Herz und Kreislauf: Puls, VO2max (Blutdruck liest Labform nicht aus Health Connect; du trägst ihn selbst ein)</li>
+        <li>Aktivität: Schritte, Distanz, aktive und gesamte Kalorien, Stockwerke, Trainings (Art, Dauer, Kalorien, Distanz)</li>
+        <li>Ernährung: gegessene Kalorien und getrunkenes Wasser je Tag, etwa aus deiner Ernährungs-App</li>
+      </ul>
+      <p>
+        Beim Verbinden liest Labform die letzten 30 Tage. Erlaubst du in Health Connect auch ältere Daten, liest es einmal
+        bis zu 12 Monate zurück. Schreibt keine App einen Ruhepuls, schätzt Labform ihn aus dem Puls deiner Uhr.
+      </p>
+      <p>
+        Labform nutzt die Werte für deinen Verlauf, deine Tagesziele, den Readiness-Score und die Hinweise zur Erholung
+        (eine deutlich erhöhte Atemfrequenz senkt die Readiness, die Sauerstoffsättigung steht nur zum Vergleich mit deinem
+        Schnitt daneben, die Trainings deiner Uhr vom Vortag ebenso) und speichert sie auf
+        diesem Gerät. Labform schreibt nichts nach Health Connect, verkauft keine Daten und nutzt sie nicht für Werbung.
+        Werte aus Health Connect gehen an keine KI, auch nicht in den Wochenbericht; in eine
+        Cloud-Sicherung kommen sie nur Ende-zu-Ende verschlüsselt. Mit „Trennen“ in den Einstellungen endet der Abgleich;
+        übernommene Einträge kannst du einzeln löschen.
+      </p>
+
+      <h2>Lebensmittel und Barcodes</h2>
+      <p>
+        Die Lebensmittel des Bundeslebensmittelschlüssels (BLS 4.0, Max Rubner-Institut) liegen in der App; die Suche darin
+        und in deinen eigenen Lebensmitteln bleibt auf dem Handy.
+      </p>
+      <p>
+        <strong>Open Food Facts (freiwillig):</strong> Für Marken-Produkte kann Labform die freie Datenbank Open Food Facts
+        fragen (Open Food Facts, Frankreich, https://world.openfoodfacts.org). Vor der ersten Abfrage fragt die App, ob sie
+        das darf; deine Antwort kannst du unter „Ernährung › Einstellungen › Online-Lebensmittel“ jederzeit ändern. Bei einer
+        Abfrage gehen dein Suchbegriff oder der Barcode und, wie bei jeder Verbindung, deine IP-Adresse an Open Food Facts;
+        keine Labform-ID, keine Gesundheitswerte und keine Einträge. Gefundene Produkte merkt sich Labform bis zu 30 Tage auf
+        dem Handy, Bilder lädt es nicht. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Datenschutz bei
+        Open Food Facts: https://world.openfoodfacts.org/privacy
+      </p>
+      <p>
+        <strong>Barcode-Scanner:</strong> Den Barcode liest Labform mit der Kamera direkt auf dem Handy, mit der
+        Bilderkennung ML Kit von Google, die in der App enthalten ist. Android fragt vorher nach der Kamera-Berechtigung.
+        Kamerabilder werden weder gespeichert noch gesendet. ML Kit schickt Google dabei technische Diagnosedaten
+        (Gerätemodell, Android- und App-Version, eine zufällige Kennung dieser Installation, Dauer und Fehlercodes der
+        Erkennung), keine Bilder, keine Barcodes und keine Gesundheitswerte. Datenschutz bei Google:
+        https://policies.google.com/privacy
+      </p>
+
+      <h2>Freiwillige KI-Funktionen</h2>
+      <p>Drei Funktionen nutzen eine KI von Google, alle nur nach deiner ausdrücklichen Einwilligung in der App:</p>
+      <ul>
+        <li><strong>Befund auslesen:</strong> Die Fotos oder das PDF deines Befunds gehen an die KI, mit allem, was darauf steht.</li>
+        <li>
+          <strong>Wochenbericht:</strong> Eine Zusammenfassung deiner Woche geht an die KI, nur aus dem, was du selbst in
+          Labform eingetragen hast: Trainings, Sätze pro Muskel, Bestleistungen, Gewichtstrend, Körperumfänge, deine
+          eingetragenen Werte zu Schlaf, Ruhepuls, HRV und Blutdruck (Blutdruck nur im Vergleich zu deinem eigenen Schnitt),
+          Readiness, Ernährung aus deinem Tagebuch (Kalorien, Protein, Wasser pro Tag), wie oft du die Einträge deiner
+          Checkliste erledigt hast, mit ihren Namen, und Blutwerte außerhalb des Laborbereichs. Werte aus Health Connect
+          gehen nicht mit. Was du in einer Woche nicht erfasst hast, fehlt einfach. Fotos und Notizen gehen nicht mit.
+        </li>
+        <li>
+          <strong>KI-Tracking (Mahlzeit erfassen):</strong> Das Foto deiner Mahlzeit und/oder deine Beschreibung gehen an
+          die KI, dazu die Sprache der App. Das Foto verkleinert die App vorher auf höchstens 1024 Pixel und speichert es
+          neu, ohne Standort- und Kameradaten (EXIF); sie speichert es nirgends, es bleibt nur im Arbeitsspeicher, bis du die
+          Ansicht schließt. Zurück kommt eine Schätzung: Lebensmittel, Mengen und Nährwerte. Eingetragen wird nur, was du
+          auf der Bestätigungsseite prüfst und übernimmst; die passenden Lebensmittel sucht die App selbst, nicht die KI.
+        </li>
+      </ul>
+      <p>
+        Dabei werden Gesundheitsdaten verarbeitet (auch was du isst, kann etwas über deine Gesundheit verraten).
+        Rechtsgrundlage ist deine ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a und Art. 9 Abs. 2 lit. a DSGVO), für
+        jede Funktion eine eigene. Du kannst sie jederzeit in den Einstellungen unter „Datenschutz“ widerrufen; der
+        Widerruf gilt für die Zukunft. Ohne Einwilligung trägst du Werte selbst ein oder suchst Lebensmittel selbst.
+      </p>
+      <p>
+        <strong>Version aus dem Play Store, mit Labform Pro:</strong> Die Daten gehen verschlüsselt an den Labform-Server (siehe unten) und von dort an Google Cloud Vertex AI. Die KI
+        läuft in der EU: Google verarbeitet die Anfragen in Rechenzentren in Mitgliedstaaten der EU, als
+        Auftragsverarbeiter des Verantwortlichen (Google Cloud EMEA Limited, Irland). Google speichert Anfragen und
+        Antworten nicht zwischen (der Zwischenspeicher ist ausgeschaltet), protokolliert sie nicht und nutzt sie nicht zum
+        Training seiner Modelle; nach seinen Bedingungen kann Google Anfragen aber befristet protokollieren, um Missbrauch zu
+        erkennen. Grundlage für Zugriffe aus Ländern außerhalb der EU sind die Standardvertragsklauseln der EU-Kommission im
+        <a href="https://cloud.google.com/terms/data-processing-addendum">Auftragsverarbeitungsvertrag von Google Cloud</a>
+        (Art. 46 Abs. 2 lit. c DSGVO).
+      </p>
+      <p>
+        Der Labform-Server reicht die Daten nur weiter und speichert weder Fotos noch PDFs, Beschreibungen, Ergebnisse oder
+        Berichte; auch der Verantwortliche sieht sie nicht. Der Server zählt nur, wie oft du die Funktionen genutzt hast, für
+        die Grenzen der Nutzung (beim KI-Tracking höchstens 15 Analysen am Tag und 300 in 30 Tagen), und löscht diese Zähler
+        nach 31 Tagen.
+      </p>
+      <p>
+        <strong>Testversion, mit deinem eigenen Gemini-Schlüssel:</strong> Die Daten gehen verschlüsselt direkt von deinem Handy an die Gemini API von Google; der Verantwortliche erhält sie
+        nicht. Für die Verarbeitung bei Google gelten die Bedingungen, die du für deinen Schlüssel mit Google vereinbart
+        hast: die <a href="https://ai.google.dev/gemini-api/terms">Nutzungsbedingungen der Gemini API</a> und die
+        <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Für Nutzer im Europäischen
+        Wirtschaftsraum, in der Schweiz und im Vereinigten Königreich gelten danach auch ohne Abrechnungskonto die
+        Datenregeln der bezahlten Dienste: Google verwendet Anfragen und Antworten nicht zur Verbesserung seiner Produkte,
+        speichert sie aber für begrenzte Zeit, um Missbrauch zu erkennen. Dabei können sie vorübergehend in jedem Land
+        gespeichert werden, in dem Google Einrichtungen betreibt.
+      </p>
+
+      <p>
+        <strong>Inhalt melden:</strong> Unter einem Wochenbericht, der KI-Schätzung einer Mahlzeit und ausgelesenen
+        Befundwerten meldest du mit „Inhalt melden“ einen KI-Inhalt, der falsch, unangemessen oder gefährlich ist, ohne die
+        App zu verlassen. Die Meldung geht an den Labform-Server (siehe unten) mit der Funktion, dem Grund, deinem
+        Kommentar, falls du einen schreibst, der App-Version, dem KI-Modell, deiner Labform-ID und dem Zeitpunkt. Den
+        KI-Text, gekürzt auf höchstens 500 Zeichen, sendet die App nur, wenn du das Häkchen zum Mitsenden setzt; er kann
+        Werte aus deinen Einträgen enthalten. Die Meldungen helfen dem Verantwortlichen, Fehler der KI zu erkennen und zu
+        beheben, und erfüllen die Vorgaben von Google Play für KI-Inhalte (berechtigtes Interesse, Art. 6 Abs. 1 lit. f
+        DSGVO); für den mitgesendeten KI-Text ist Rechtsgrundlage deine ausdrückliche Einwilligung mit dem Häkchen (Art. 9
+        Abs. 2 lit. a DSGVO). Ohne Verbindung wartet die Meldung auf dem Handy; in der Testversion ohne Labform-Server
+        bleibt sie dort, bis du auf die Version aus dem Play Store wechselst. Der Server löscht Meldungen nach 12 Monaten,
+        früher mit „Daten auf dem Server löschen“.
+      </p>
+
+      <h2>Der Labform-Server (Version aus dem Play Store)</h2>
+      <p>
+        Den Labform-Server betreibt der Verantwortliche bei Supabase (Supabase Pte. Ltd., Singapur) als
+        Auftragsverarbeiter, in einem Rechenzentrum in Frankfurt am Main (Region eu-central-1). Für Betrieb und Support kann
+        Supabase Daten auch in Singapur und in den USA verarbeiten; Grundlage sind die Standardvertragsklauseln der
+        EU-Kommission im <a href="https://supabase.com/legal/dpa">Auftragsverarbeitungsvertrag von Supabase</a> (Art. 46
+        Abs. 2 lit. c DSGVO). Die Verbindung zum Server ist immer verschlüsselt.
+      </p>
+      <p>
+        <strong>Labform-ID:</strong> Sobald du dein Alter angegeben hast und mindestens 16 bist (siehe „Minderjährige“),
+        meldet sich die App beim Server an, ohne dass du etwas eingibst.
+        Der Server vergibt dabei eine zufällige Labform-ID und speichert sie mit den Zeitpunkten der Anmeldung, dazu für die
+        Anmeldung dieses Handys die zuletzt genutzte IP-Adresse und den Gerätetyp. Mit dieser ID stellt der Server dir die
+        KI-Funktionen von Labform Pro und die Cloud-Sicherung bereit, und er fragt RevenueCat, ob du Labform Pro hast; die
+        Antwort merkt er sich bis zu einer Stunde. Rechtsgrundlage ist die Bereitstellung der App, die du nutzt (Art. 6
+        Abs. 1 lit. b DSGVO).
+      </p>
+      <p>
+        Eine Labform-ID ohne Konto, mit der sich 12 Monate lang keine App angemeldet hat, löscht der Server mit allen Daten
+        dazu; geöffnet erneuert die App ihre Anmeldung regelmäßig. Meldest du dich mit „Ich nutze Labform schon“ oder nach
+        „Abmelden“ bei deinem Konto an, löscht die App die Labform-ID ohne Konto, die das Handy bis dahin hatte, samt ihren
+        Daten auf dem Server.
+      </p>
+      <p>
+        <strong>Mindestversion und Updates:</strong> Beim Start fragt die App den Server ohne Anmeldung, welche App-Version
+        er mindestens braucht. Ob es ein Update gibt, fragt sie die Play-Store-App auf dem Handy; dafür gehen nach Angaben von
+        Google Gerätemetadaten, die App-Version und die installierten Module an Google Play, verarbeitet nach den
+        <a href="https://play.google/play-terms/">Nutzungsbedingungen von Google Play</a>. Ist deine Version älter als die
+        Mindestversion, zeigt Google Play das Update sofort an; sonst bietet es das Update höchstens alle 3 Tage an.
+      </p>
+      <p>
+        <strong>Protokolle:</strong> Supabase protokolliert jede Anfrage an den Server mit Zeitpunkt, aufgerufener Adresse,
+        Ergebnis, IP-Adresse und dem daraus abgeleiteten ungefähren Ort, Angaben zu App und Gerät und der Labform-ID und
+        löscht diese Protokolle nach höchstens 7 Tagen. Sie dienen dem Betrieb und der Sicherheit des Servers (berechtigtes
+        Interesse, Art. 6 Abs. 1 lit. f DSGVO). Die Funktionen des Servers selbst protokollieren nur Ergebniscodes, Dauer
+        und Mengen, keine Inhalte und keine Labform-ID.
+      </p>
+
+      <h2>Konto und Cloud-Sicherung (freiwillig, Version aus dem Play Store)</h2>
+      <p>
+        Unter „Einstellungen › Cloud-Sicherung“ kannst du ein Konto anlegen und eine Cloud-Sicherung einrichten, kostenlos,
+        etwa für einen Handywechsel.
+      </p>
+      <p>
+        <strong>Konto:</strong> Dafür gibst du deine E-Mail-Adresse an. Der Server schickt dir einen Code, mit dem du sie
+        bestätigst; auf einem neuen Handy meldest du dich genauso an. Den Code verschickt im Auftrag des Verantwortlichen der
+        Mail-Dienst Mailgun (Mailgun Technologies, Inc., USA) über seine Server in der EU; Grundlage für Zugriffe aus den
+        USA sind die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO). Der Labform-Server speichert
+        deine E-Mail-Adresse zu deiner Labform-ID.
+      </p>
+      <p>
+        <strong>Ende-zu-Ende-Verschlüsselung:</strong> Die App verschlüsselt die Sicherung auf deinem Handy, bevor sie
+        hochgeladen wird (AES-256-GCM), mit einem zufälligen Schlüssel. Diesen Schlüssel verschlüsselt sie zweimal: mit
+        deinem Sicherungspasswort und mit deinem Wiederherstellungsschlüssel. Auf dem Server liegen nur die verschlüsselte
+        Sicherung (die neueste und die vorherige) und die beiden verschlüsselten Fassungen des Schlüssels. Dein Passwort und
+        dein Wiederherstellungsschlüssel verlassen dein Handy nie, der Schlüssel nur verschlüsselt. Niemand außer dir kann
+        die Sicherung lesen, auch nicht der Verantwortliche oder Supabase. Verlierst du Passwort und
+        Wiederherstellungsschlüssel, lässt sich die Sicherung nicht mehr öffnen. Änderst du das Passwort oder den
+        Wiederherstellungsschlüssel, verschlüsselt die App die Sicherung mit einem neuen Schlüssel; das bisherige Passwort
+        und der bisherige Wiederherstellungsschlüssel öffnen sie danach nicht mehr.
+      </p>
+      <p>
+        Die Sicherung enthält dasselbe wie eine Sicherung als Datei, also deine Einträge und Gesundheitswerte, ohne
+        Befund- und Fortschrittsfotos. Die App sichert automatisch, wenn sich etwas geändert hat, höchstens alle 12 Stunden, nach einem Import
+        und wenn du „Jetzt sichern“ tippst. Rechtsgrundlage ist die Bereitstellung der Funktion, die du einrichtest (Art. 6
+        Abs. 1 lit. b DSGVO), und für die Gesundheitsdaten darin deine ausdrückliche Einwilligung (Art. 9 Abs. 2 lit. a
+        DSGVO), die du mit „Einwilligen und weiter“ beim Einrichten oder mit „Einwilligen und wiederherstellen“ auf einem
+        neuen Handy gibst; die App speichert sie mit Datum und zeigt sie unter „Einstellungen › Datenschutz“. Du widerrufst
+        sie, indem du die Daten auf dem Server löschst (siehe unten). „Abmelden“ beendet die Anmeldung auf diesem Handy und
+        stoppt die automatische Sicherung; Konto und Sicherung bleiben auf dem Server, bis du sie löschst.
+      </p>
+
+      <h2>Nutzungsstatistik (freiwillig, Version aus dem Play Store)</h2>
+      <p>
+        Nur wenn du „Nutzungsstatistik teilen (ohne Gesundheitswerte)“ einschaltest, im Willkommensbildschirm oder unter
+        „Einstellungen › Datenschutz“, sendet die App feste Ereignisse an den Labform-Server: welche Schritte der Einführung
+        du siehst und ob du sie abschließt, wann und wo das Angebot von Labform Pro erscheint, ob du eine Testphase startest
+        oder kaufst (Jahresabo, Monatsabo oder Gründerangebot), ob „Käufe wiederherstellen“ etwas gefunden hat, welche
+        gesperrte Pro-Funktion du antippst, ob du die Cloud-Sicherung einrichtest und ob ein Wiederherstellen geklappt hat,
+        ob du deinen Einladungslink teilst oder deinen Einladungscode kopierst, ob ein eingelöster Einladungscode angenommen
+        wurde, und wann du die App öffnest. Dazu kommen deine Labform-ID, der Zeitpunkt und die App-Version. Nie dabei sind
+        Gesundheitswerte, Einträge, Texte oder Einladungscodes.
+      </p>
+      <p>
+        Die Ereignisse warten auf dem Handy und gehen gesammelt hinaus, höchstens einmal pro Minute und wenn du die App
+        verlässt. Sie zeigen dem Verantwortlichen, welche Schritte gut funktionieren. Rechtsgrundlage ist deine Einwilligung
+        (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Schaltest du die Statistik aus, sendet die App nichts mehr und
+        löscht, was noch auf dem Handy wartet. Gesendete Ereignisse löscht der Server nach 13 Monaten, früher mit „Daten auf
+        dem Server löschen“.
+      </p>
+
+      <h2>Absturzberichte (freiwillig, Version aus dem Play Store)</h2>
+      <p>
+        Nur wenn du „Absturzberichte senden (ohne Gesundheitswerte)“ unter „Einstellungen › Datenschutz“ einschaltest (am
+        Anfang ist es aus), sendet die App bei einem Fehler einen Bericht an den Labform-Server, damit der Verantwortliche
+        Fehler bemerkt und behebt. Der Bericht enthält die Fehlermeldung und die Stelle im Programmcode, an der der Fehler
+        auftrat, die App-Version, die Android-Version und den Gerätetyp (etwa „Pixel 7“), dazu deine Labform-ID und den
+        Zeitpunkt. Bevor er das Handy verlässt, entfernt die App aus der Fehlermeldung alle Zahlen, Texte in
+        Anführungszeichen, E-Mail-Adressen und Parameter von Internetadressen. Nie dabei sind Gesundheitswerte, Einträge,
+        Namen, Notizen oder die Seite, die gerade offen war.
+      </p>
+      <p>
+        Jeder Fehler geht höchstens einmal je App-Start hinaus, kurz nachdem er aufgetreten ist oder wenn du die App
+        verlässt; ohne Internet wartet er auf dem Handy. Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a
+        DSGVO, § 25 Abs. 1 TDDDG), die du jederzeit mit demselben Schalter widerrufst; dann sendet die App nichts mehr und
+        löscht, was noch auf dem Handy wartet. Der Server löscht Absturzberichte nach 90 Tagen, früher mit „Daten auf dem
+        Server löschen“. „Fehler melden“ per Mail (siehe unten) gibt es weiterhin.
+      </p>
+
+      <h2>Freunde einladen (Version aus dem Play Store)</h2>
+      <p>
+        Unter „Einstellungen › Freunde einladen“ teilst du einen Einladungslink oder deinen Einladungscode. Startet jemand
+        damit ein Abo von Labform Pro, bekommt ihr beide einen Monat Labform Pro geschenkt, sobald die erste Zahlung
+        eingegangen ist; die Einzelheiten stehen in den Abo-Bedingungen.
+      </p>
+      <p>
+        <strong>Was der Server speichert:</strong> zu deiner Labform-ID deinen Code, sobald du „Freunde einladen“ öffnest;
+        wenn du einen Code einlöst, die Labform-ID der Person, die dich eingeladen hat, und den Zeitpunkt; nach der ersten
+        Zahlung, wann sie einging, und für euch beide, ob und bis wann der geschenkte Monat gilt. Die Monate, die dir deine
+        Einladungen gebracht haben, behält er zu deiner Labform-ID auch, wenn die eingeladene Person ihre Daten löscht, dann
+        ohne deren Labform-ID: für die Grenze von 12 Monaten im Jahr und den Zähler in der App. Wer dich eingeladen hat,
+        sieht in der App nur, wie viele Freunde den Code eingelöst haben und wie viele Monate sie bekommen hat, nie wer. Gegen
+        das Erraten von Codes zählt der Server die Versuche, einen Code einzulösen (höchstens 10 am Tag), und löscht diese
+        Zähler nach 31 Tagen.
+      </p>
+      <p>
+        <strong>Einladungslink und Google Play:</strong> Der Link führt zu Labform im Play Store und gibt den Code als
+        Referrer mit. Beim ersten Start fragt die App die Play-Store-App auf deinem Handy einmal nach diesem Referrer (Play
+        Install Referrer API). Sie nimmt daraus nur einen Labform-Code, schickt ihn zum Einlösen an den Labform-Server und
+        verwirft den Rest des Referrers. Ist das Handy dabei offline, bewahrt sie den Code höchstens 7 Tage auf, bis er
+        eingelöst ist; steht kein Code im Referrer, geht nichts an den Server. Einen Code kannst du in den ersten 7 Tagen auch
+        selbst eingeben. Er gilt nur vor deiner ersten Zahlung: Beim Einlösen fragt der Server deshalb RevenueCat mit deiner
+        Labform-ID, ob schon eine Zahlung vorliegt; kann RevenueCat das gerade nicht beantworten, gilt der Code noch nicht.
+      </p>
+      <p>
+        <strong>Der geschenkte Monat:</strong> Nach einer Zahlung meldet RevenueCat sie dem Labform-Server mit der
+        Labform-ID. Ist es die erste Zahlung einer eingeladenen Person, prüft der Server sie bei RevenueCat und lässt
+        RevenueCat euch beiden den Monat gutschreiben: Läuft ein Abo bei Google Play, verschiebt sich dessen nächste Zahlung
+        um einen Monat, sonst schaltet RevenueCat Labform Pro für einen Monat frei. Dafür gehen nur die Labform-IDs und die
+        Gutschrift an RevenueCat (siehe „Labform Pro“).
+      </p>
+      <p>
+        Rechtsgrundlage ist die Durchführung des Einladungsangebots, an dem du teilnimmst (Art. 6 Abs. 1 lit. b DSGVO); das
+        einmalige Lesen des Referrers ist für die Einladung, über die du Labform installiert hast, unbedingt erforderlich
+        (§ 25 Abs. 2 Nr. 2 TDDDG). Die Daten bleiben, bis du die Daten auf dem Server löschst; dann gehen dein Code, dein
+        eingelöster Code und die Monate, die dir deine Einladungen gebracht haben. Hat jemand deinen Code eingelöst, bleibt
+        dessen Eintrag ohne deine Labform-ID, damit diese Person ihren Monat noch bekommt.
+      </p>
+
+      <h2>Daten auf dem Server löschen</h2>
+      <p>
+        In der App: „Einstellungen › Cloud-Sicherung › Konto und Cloud-Daten löschen“ (mit Konto) oder „Daten auf dem
+        Server löschen“ (ohne Konto). Nachdem du „LÖSCHEN“ eingetippt hast, löscht der Server sofort alles zu deiner
+        Labform-ID: die Cloud-Sicherung, das Konto mit der E-Mail-Adresse, die Statistik, die Absturzberichte, die KI-Meldungen, die Zähler der KI-Funktionen,
+        deinen Einladungscode, den Code, den du eingelöst hast, und die Monate, die dir deine Einladungen gebracht haben, und
+        die Labform-ID selbst, und deine Einwilligung zur
+        Cloud-Sicherung gilt als widerrufen. Die Daten auf deinem Handy bleiben; die App macht mit einer neuen Labform-ID
+        weiter. Die Protokolle von Supabase laufen nach höchstens 7 Tagen ab. Ein Abo von Labform Pro kündigst du getrennt
+        im Play Store.
+      </p>
+      <p>
+        Ohne die App schreibst du an <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->, Betreff „Labform: Konto löschen“, mit der E-Mail-Adresse deines
+        Kontos oder deiner Labform-ID. Der Verantwortliche löscht dann dieselben Daten, auf Wunsch auch deine Daten bei
+        RevenueCat, und bestätigt es dir innerhalb eines Monats.
+      </p>
+
+      <h2>Labform Pro (Version aus dem Play Store)</h2>
+      <p>
+        <strong>Kauf über Google Play:</strong> Labform Pro kaufst du bei Google Play; Vertragspartner für den Kauf ist
+        Google Commerce Limited (Irland). Deine Zahlungsdaten gibst du nur Google, der Verantwortliche erhält sie nicht. Für
+        den Kauf gilt die <a href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>.
+      </p>
+      <p>
+        <strong>RevenueCat:</strong> Ob du Labform Pro hast, prüfen die App und der Labform-Server mit dem Dienst RevenueCat
+        (RevenueCat, Inc., 1032 E Brandon Blvd #3003, Brandon, FL 33511, USA), der für den Verantwortlichen als
+        Auftragsverarbeiter tätig ist. Beim Start, beim Kauf und wenn sich dein Abo ändert, gehen an RevenueCat:
+      </p>
+      <ul>
+        <li>deine zufällige Labform-ID (siehe „Der Labform-Server“); sie enthält weder deinen Namen noch deine E-Mail-Adresse,</li>
+        <li>dein Kaufstatus: welches Angebot du hast, wann es begann, sich verlängert oder endet, eine Testphase und die Kaufbestätigung von Google Play,</li>
+        <li>bei einer Einladung die Gutschrift des geschenkten Monats: eine um einen Monat verschobene Zahlung deines Abos oder Labform Pro für einen Monat,</li>
+        <li>Geräte- und Store-Daten wie App-Version, Android-Version, Sprache, Land und Währung des Stores.</li>
+      </ul>
+      <p>
+        Deine Einträge und Gesundheitswerte gehen nie an RevenueCat. Aus der IP-Adresse bestimmt RevenueCat höchstens das
+        Land und speichert sie nicht. Zweck ist, dir Labform Pro freizuschalten und dein Abo zu verwalten (Art. 6 Abs. 1 lit.
+        b DSGVO), und Umsatzstatistiken für den Verantwortlichen, etwa wie viele Abos es gibt (berechtigtes Interesse, Art.
+        6 Abs. 1 lit. f DSGVO); über deine Nutzung der App erfährt er dabei nichts. RevenueCat verarbeitet die Daten in den
+        USA; Grundlage der Übermittlung sind die Standardvertragsklauseln der EU-Kommission im
+        <a href="https://www.revenuecat.com/dpa">Auftragsverarbeitungsvertrag von RevenueCat</a> (Art. 46 Abs. 2 lit. c
+        DSGVO).
+      </p>
+      <p>
+        <strong>Bewertung bei Google Play:</strong> Nach einigen Trainings kann die App Google Play bitten, seine
+        Bewertungskarte zu zeigen. Sterne und Text gehen direkt an Google Play; der Verantwortliche erhält sie nicht über die
+        App und erfährt nicht, ob du bewertet hast. Ob du die Bewertung abgibst, entscheidest du.
+      </p>
+      <p>
+        <strong>Erinnerung vor dem Ende der Testphase:</strong> Sie ist eine Benachrichtigung, die die App auf deinem Handy
+        plant; dafür geht nichts aus der App.
+      </p>
+
+      <h2>Feedback und Fehlerberichte</h2>
+      <p>
+        Über die Umfrage in der App kannst du Feedback geben. Labform sendet dabei selbst nichts:
+        „Per E-Mail senden“ öffnet dein eigenes Mail-Programm (oder das Teilen-Menü) mit deinen Antworten, und du
+        entscheidest, ob du die Mail abschickst. Nutzungszahlen, etwa wie viele Trainings und Einträge es gibt und an wie
+        vielen Tagen du die App genutzt hast, stehen nur in der Mail, wenn du das Kästchen dafür ankreuzt. Sie enthalten nie
+        Gesundheitswerte, Namen, Notizen oder Datumsangaben.
+      </p>
+      <p>
+        Tritt in der App ein Fehler auf, speichert Labform die Fehlermeldung mit Zeitpunkt, App-Version und der geöffneten
+        Seite nur auf diesem Gerät, höchstens die letzten 20. Sie verlassen das Handy nur, wenn du sie unter „Einstellungen ›
+        Über Labform › Fehler melden“ selbst per Mail schickst; danach löscht die App sie. In der Version aus dem Play Store
+        gehen sie außerdem bereinigt als Absturzbericht an den Labform-Server, wenn du das eingeschaltet hast (siehe
+        „Absturzberichte“).
+      </p>
+      <p>
+        Ist Health Connect verbunden, hängt die App an diese Mail die Abgleich-Details an: je Datentyp, wie viele Einträge
+        an wie vielen der letzten 30 Tage gelesen wurden, der Tag des neuesten Werts, die Namen der Apps, die sie geschrieben
+        haben, Fehlermeldungen und wie weit die älteren Daten gelesen sind, aber keine Gesundheitswerte. Du siehst sie
+        vorher unter „Einstellungen › Health Connect › Abgleich-Details“.
+      </p>
+      <p>
+        Die Mails gehen an <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> und werden dort in Gmail, einem Dienst von Google, verarbeitet. Sie kommen
+        von deiner eigenen Adresse, anonym sind sie also nicht. Sie dienen nur dazu, Labform zu verbessern, und werden
+        gelöscht, sobald sie dafür nicht mehr gebraucht werden. Rechtsgrundlage ist deine Einwilligung, die du mit dem
+        Senden gibst (Art. 6 Abs. 1 lit. a DSGVO).
+      </p>
+
+      <h2>Keine Werbung, keine Analysedienste</h2>
+      <p>
+        Labform zeigt keine Werbung und enthält keine Werbe- oder Analysedienste anderer Firmen; eine Nutzungsstatistik und
+        Absturzberichte gibt es nur mit deiner Einwilligung (siehe oben). Nur der Barcode-Scanner (ML Kit) schickt Google
+        technische Diagnosedaten, wenn du ihn benutzt (siehe „Lebensmittel und Barcodes“). Die Testversion verbindet sich nur mit dem Internet, wenn du eine
+        KI-Funktion startest, Open Food Facts fragen lässt (siehe „Lebensmittel und Barcodes“) oder einen Link öffnest, etwa zur
+        Seite für deinen Gemini-Schlüssel. Die Version aus dem Play
+        Store verbindet sich außerdem beim Start und bei der Rückkehr in die App mit dem Labform-Server (Anmeldung und, wenn
+        eingerichtet, die automatische Cloud-Sicherung, dazu die Mindestversion) und mit Google Play und RevenueCat, um Käufe
+        abzuwickeln, dein Abo zu prüfen und nach Updates zu fragen. Beim ersten Start fragt sie außerdem einmal die Play-Store-App auf dem Handy nach dem Einladungs-Referrer
+        (siehe „Freunde einladen“).
+      </p>
+
+      <h2>Minderjährige</h2>
+      <p>
+        Labform fragt einmal nach Geburtsmonat und -jahr (ohne Vorauswahl) und speichert beides nur auf deinem Handy; es
+        geht an niemanden. Danach richtet sich, welche Funktionen die App anbietet:
+      </p>
+      <ul>
+        <li><strong>Für alle Altersgruppen:</strong> alles, was auf dem Handy bleibt – Training, Ernährung, Körper,
+          Blutwerte, Erinnerungen, Health Connect und die Sicherung als Datei.</li>
+        <li><strong>Ab 16 Jahren:</strong> das Konto mit Cloud-Sicherung, die Anmeldung mit der Labform-ID, die
+          Nutzungsstatistik und die Absturzberichte. Sie beruhen auf deiner Einwilligung, die du in Deutschland ab 16 selbst
+          geben kannst (Art. 8 DSGVO); unter 16 bietet Labform sie nicht an, ein Verfahren für die Zustimmung der Eltern gibt
+          es nicht.</li>
+        <li><strong>Ab 18 Jahren:</strong> die KI-Funktionen, auch mit eigenem Gemini-Schlüssel – die Bedingungen der
+          KI-Dienste erlauben sie erst ab 18.</li>
+        <li><strong>Ohne Altersangabe</strong> bleiben die Funktionen ab 16 und ab 18 aus, bis du dein Alter angibst
+          („Einstellungen › Alter“).</li>
+        <li><strong>Unter 13 Jahren</strong> übermittelt Labform keine Einträge, keine Gesundheitsdaten und keine Kennung an
+          den Labform-Server oder an KI-Dienste. Was jede Installation der Version aus dem Play Store technisch braucht – die
+          Abfrage der Mindestversion beim Server, Google Play und RevenueCat für Käufe und Updates –, beschreiben die
+          Abschnitte oben.</li>
+      </ul>
+      <p>
+        Für ein Abo von Labform Pro brauchst du unter 18 die Zustimmung deiner Eltern. Erfährt der Verantwortliche, dass
+        jemand unter 16 ein Konto oder Daten auf dem Server hat, löscht er sie; Eltern können sich dafür an die Adresse unter
+        „Verantwortlicher“ wenden. Unter 18 und ab 65 passt Labform außerdem Vorschläge an das Alter an (Kalorienziele,
+        Abnehmtempo, Training); dafür werden keine Daten übermittelt.
+      </p>
+
+      <h2>Speicherdauer</h2>
+      <ul>
+        <li>Daten in der App: bis du sie löschst oder die App deinstallierst. „Alle Blutbild-Daten löschen“ entfernt Befunde, Werte und Befundfotos.</li>
+        <li>Produkte von Open Food Facts auf dem Handy: 30 Tage (ein unbekannter Barcode 1 Tag), höchstens 300.</li>
+        <li>Fehlerprotokoll: höchstens die letzten 20 Fehler; jeder wird gelöscht, sobald du ihn mit einem Bericht verschickst.</li>
+        <li>An die KI gesendete Daten: In der Version aus dem Play Store speichern weder der Labform-Server noch Google Fotos, PDFs, Beschreibungen, Ergebnisse oder Berichte; Google kann Anfragen befristet zur Missbrauchserkennung protokollieren. In der Testversion gelten die Bedingungen von Google für deinen Schlüssel. Fotos fürs KI-Tracking speichert auch die App nicht.</li>
+        <li>Zähler der KI-Funktionen auf dem Labform-Server: 31 Tage.</li>
+        <li>Labform-ID ohne Konto: bis du sie löschst oder dich auf dem Handy bei deinem Konto anmeldest, spätestens 12 Monate nachdem sich zuletzt eine App mit ihr angemeldet hat.</li>
+        <li>Konto und Cloud-Sicherung: bis du sie löschst (in der App oder per Mail); jede neue Sicherung ersetzt die vorletzte.</li>
+        <li>Nutzungsstatistik: 13 Monate, früher mit „Daten auf dem Server löschen“.</li>
+        <li>Absturzberichte: auf dem Labform-Server 90 Tage, früher mit „Daten auf dem Server löschen“; auf dem Handy, bis sie gesendet sind oder du den Schalter ausschaltest.</li>
+        <li>KI-Meldungen („Inhalt melden“): auf dem Labform-Server 12 Monate, früher mit „Daten auf dem Server löschen“; auf dem Handy, bis sie gesendet sind, höchstens 20.</li>
+        <li>Einladungen (dein Code, wer wen eingeladen hat, die Zeitpunkte, der Stand der geschenkten Monate und die Monate, die dir deine Einladungen gebracht haben): bis du die Daten auf dem Server löschst; mit einer Labform-ID ohne Konto spätestens 12 Monate nach der letzten Anmeldung. Die Zähler der Einlöse-Versuche: 31 Tage.</li>
+        <li>Einladungs-Referrer auf dem Handy: nur der Vermerk, dass er gelesen wurde; ein Code daraus höchstens 7 Tage, bis er eingelöst ist.</li>
+        <li>Protokolle von Supabase: höchstens 7 Tage.</li>
+        <li>Mails mit Feedback oder Fehlerberichten: bis sie für die Verbesserung der App nicht mehr gebraucht werden.</li>
+        <li>Daten bei RevenueCat: solange Labform Pro angeboten wird; auf deinen Wunsch löscht der Verantwortliche sie früher.</li>
+      </ul>
+
+      <h2>Deine Rechte</h2>
+      <p>
+        Du hast die Rechte aus Art. 15 bis 21 DSGVO: Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+        Datenübertragbarkeit und Widerspruch. Weil deine Einträge auf deinem Handy liegen, kannst du sie in der App selbst
+        ansehen, ändern, exportieren und löschen; die Daten auf dem Labform-Server löschst du unter „Einstellungen ›
+        Cloud-Sicherung“. Zu Mails, die du geschickt hast, zu deinen Daten auf dem Labform-Server und bei RevenueCat schreib
+        an <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->, mit deiner Labform-ID (Einstellungen › Labform Pro › Labform-ID kopieren). Eine
+        Einwilligung kannst du jederzeit widerrufen (Art. 7 Abs. 3 DSGVO); was bis zum Widerruf geschah, bleibt rechtmäßig.
+      </p>
+
+      <h2>Beschwerde</h2>
+      <p>
+        Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere in dem EU-Land, in dem du wohnst
+        oder arbeitest oder in dem der mutmaßliche Verstoß stattfand (Art. 77 DSGVO).
+      </p>
+      <!-- privacy:end -->
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html">Startseite</a>
+        <a href="abo-bedingungen.html">Abo-Bedingungen</a>
+        <a href="konto-loeschen.html">Konto löschen</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="impressum.html">Impressum</a>
+      </footer>
+    </div>
+  </body>
+</html>

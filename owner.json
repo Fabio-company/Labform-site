@@ -1,0 +1,8 @@
+{
+  "$comment": "Die eine Stelle für Name, Anschrift und Kontakt des Anbieters (P-01, P-14). `npm run privacy:sync` schreibt sie in jede Seite unter docs/site/ (zwischen <!-- owner:name --> und <!-- /owner:name --> usw., dazu jedes mailto:) und von dort in die Kopien in public/. Platzhalter in eckigen Klammern: scripts/check-store-config.mjs bricht die Store-Ausgabe ab, solange einer drin ist. phone und vatId: leer lassen (\"\"), wenn keine Nummer bzw. keine USt-IdNr. ins Impressum soll. FEEDBACK_EMAIL in src/app/core/app-info.ts muss dieselbe Adresse sein (src/app/legal-owner.spec.ts).",
+  "name": "Fabio Amini",
+  "address": ["[ANSCHRIFT – vor Veröffentlichung eintragen]"],
+  "email": "fabioamini4@gmail.com",
+  "phone": "[TELEFON – vor Veröffentlichung eintragen oder leer lassen]",
+  "vatId": "[USt-IdNr. – eintragen, falls vorhanden, sonst leer lassen]"
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Impressum – Labform</title>
+    <link rel="icon" href="labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="index.html"><img src="labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+      </header>
+
+      <!-- The part between imprint:start and imprint:end is also the page inside the app (public/impressum.html, under
+           Einstellungen › Über Labform › Impressum). Change it only here, then run `npm run privacy:sync`; a unit test
+           fails while both differ. Name, address, e-mail and phone come from docs/site/owner.json, never typed in here.
+           Inside it only https: links: the app shows the page in a frame that opens neither mailto: nor relative links. -->
+      <main class="doc">
+      <!-- imprint:start -->
+      <h1>Impressum</h1>
+      <p class="draft">Entwurf ohne juristische Prüfung – vor Veröffentlichung juristisch prüfen</p>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        <!-- owner:name -->Fabio Amini<!-- /owner:name --><br />
+        <!-- owner:address --><span class="placeholder">[ANSCHRIFT – vor Veröffentlichung eintragen]</span><!-- /owner:address -->
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>E-Mail: <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --></p>
+      <!-- owner:phone --><p>Telefon: <span class="placeholder">[TELEFON – vor Veröffentlichung eintragen oder leer lassen]</span></p><!-- /owner:phone -->
+
+      <!-- owner:vatId --><p>Umsatzsteuer-Identifikationsnummer nach § 27a UStG: <span class="placeholder">[USt-IdNr. – eintragen, falls vorhanden, sonst leer lassen]</span></p><!-- /owner:vatId -->
+
+      <h2>Hinweis</h2>
+      <p>
+        Labform ist eine App zur Dokumentation für Fitness und Wohlbefinden und kein Medizinprodukt; mehr dazu in den
+        Nutzungsbedingungen (Abschnitt „Zweckbestimmung“).
+      </p>
+      <!-- imprint:end -->
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html">Startseite</a>
+        <a href="datenschutz.html">Datenschutzerklärung</a>
+        <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="abo-bedingungen.html">Abo-Bedingungen</a>
+        <a href="konto-loeschen.html">Konto löschen</a>
+      </footer>
+    </div>
+  </body>
+</html>

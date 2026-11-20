@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nutzungsbedingungen – Labform</title>
+    <meta name="description" content="Nutzungsbedingungen von Labform: was die App ist, Zweckbestimmung, Gesundheitshinweis, Mindestalter und Haftung." />
+    <link rel="icon" href="labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="index.html"><img src="labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+        <a class="lang" href="en/terms-of-use.html" hreflang="en" lang="en">English</a>
+      </header>
+
+      <!-- The part between use:start and use:end is also the page inside the app (public/nutzungsbedingungen.html, under
+           Einstellungen › Über Labform › Nutzungsbedingungen). Change it only here and in en/terms-of-use.html together,
+           then run `npm run privacy:sync`; a unit test fails while they differ. The section "Zweckbestimmung" says the
+           same as the app's sheet (src/app/core/legal/purpose.ts); src/app/legal-owner.spec.ts compares them.
+           Inside it only https: links: the app shows the page in a frame that opens neither mailto: nor relative links. -->
+      <main class="doc">
+      <!-- use:start -->
+      <h1>Nutzungsbedingungen für Labform</h1>
+      <p class="draft">Entwurf ohne juristische Prüfung – vor Veröffentlichung juristisch prüfen</p>
+      <p class="meta">Labform für Android, Stand: 15. November 2026</p>
+
+      <h2>Geltung und Anbieter</h2>
+      <p>
+        Diese Bedingungen gelten für die Nutzung der App Labform. Anbieter ist <!-- owner:name -->Fabio Amini<!-- /owner:name -->,
+        <!-- owner:address --><span class="placeholder">[ANSCHRIFT – vor Veröffentlichung eintragen]</span><!-- /owner:address -->,
+        E-Mail: <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> (im Folgenden „wir“). Für Labform Pro gelten
+        zusätzlich die Abo-Bedingungen, für deine Daten die Datenschutzerklärung. Beide findest du in der App unter
+        „Einstellungen › Über Labform“ und auf der Website von Labform.
+      </p>
+
+      <h2>Was Labform ist</h2>
+      <p>
+        Mit Labform dokumentierst du Training, Ernährung, Körper, Erholung und Blutwerte. Die App erstellt dir auf Wunsch
+        einen Trainingsplan und Ernährungsziele aus deinen Angaben, zeigt Verläufe und vergleicht Werte mit deinem eigenen
+        Schnitt oder mit dem Referenzbereich deines Labors. Deine Einträge speichert die App auf deinem Handy.
+      </p>
+      <ul>
+        <li>Freiwillig kannst du Health Connect verbinden (nur lesend), ein Konto mit Ende-zu-Ende-verschlüsselter Cloud-Sicherung anlegen und die KI-Funktionen nutzen.</li>
+        <li>Einige Funktionen gehören zu Labform Pro; welche, zeigt dir die App vor dem Kauf.</li>
+        <li>Labform gibt es nur für Android. Den Funktionsumfang beschreibt der Eintrag im Google Play Store.</li>
+      </ul>
+
+      <h2 id="zweckbestimmung">Zweckbestimmung</h2>
+      <p>
+        Labform dient der Dokumentation für Fitness und Wohlbefinden: Du trägst Training, Ernährung, Körpermaße,
+        Erholungswerte und Laborwerte ein oder übernimmst sie, und Labform zeigt sie dir als Verlauf und im Vergleich.
+      </p>
+      <p>
+        Labform stellt keine Diagnosen und dient nicht dazu, Krankheiten zu überwachen, vorherzusagen oder zu behandeln
+        oder Entscheidungen über eine Therapie zu treffen.
+      </p>
+      <p>
+        Laborwerte vergleicht Labform nur mit dem Referenzbereich, den dein Labor auf den Befund druckt; eigene
+        Normbereiche oder Deutungen gibt es nicht. Ergebnisse der KI sind Schätzungen.
+      </p>
+      <p>
+        Labform ist kein Medizinprodukt und ersetzt keine ärztliche Beratung. Hast du Beschwerden oder Fragen zu deinen
+        Werten, sprich mit deiner Ärztin oder deinem Arzt. Im Notfall wähle 112.
+      </p>
+
+      <h2>Gesundheitshinweis</h2>
+      <p>
+        Training und Ernährung nach Labform, auch nach Trainingsplan, Steigerungsvorschlägen und Ernährungszielen, sind deine
+        eigene Entscheidung und geschehen auf eigene Verantwortung. Höre auf deinen Körper und brich ein Training bei
+        Schmerzen, Schwindel oder Atemnot ab.
+      </p>
+      <ul>
+        <li>Kläre vor dem Start ärztlich ab, ob Training und Ernährungsziele für dich passen, wenn du Vorerkrankungen hast (etwa des Herzens, des Kreislaufs oder der Gelenke), Medikamente nimmst, schwanger bist oder stillst.</li>
+        <li>Hast du eine Essstörung oder hattest du eine, nutze Kalorien- und Gewichtsziele nur nach Rücksprache mit deiner Ärztin, deinem Arzt oder deiner Therapeutin bzw. deinem Therapeuten.</li>
+        <li>Labform ersetzt keine ärztliche Beratung, Untersuchung oder Behandlung. Bei Beschwerden wende dich an eine Ärztin oder einen Arzt.</li>
+      </ul>
+
+      <h2>Alter</h2>
+      <p>
+        Labform ist für alle gedacht, soweit das rechtlich und fachlich passt. Was auf deinem Handy bleibt – Training,
+        Ernährung, Körper, Blutwerte, Erinnerungen, Health Connect und die Sicherung als Datei –, kannst du in jedem Alter
+        nutzen. Einige Funktionen gibt es erst ab einem bestimmten Alter; Labform fragt dafür einmal nach Geburtsmonat und
+        -jahr und speichert beides nur auf deinem Handy:
+      </p>
+      <ul>
+        <li><strong>Ab 16 Jahren:</strong> das Labform-Konto mit Cloud-Sicherung, die Nutzungsstatistik und die
+          Absturzberichte (sie beruhen auf deiner Einwilligung). Unter 16 bietet Labform sie nicht an.</li>
+        <li><strong>Ab 18 Jahren:</strong> die KI-Funktionen (Mahlzeiten per Foto oder Text, Befunde auslesen,
+          Wochenrückblick), auch mit eigenem Gemini-Schlüssel. Das verlangen die Bedingungen der KI-Dienste.</li>
+        <li><strong>Ohne Altersangabe</strong> bleiben die Funktionen ab 16 und ab 18 aus.</li>
+        <li><strong>Unter 13 Jahren</strong> übermittelt Labform keine Daten an den Labform-Server oder an KI-Dienste.</li>
+        <li><strong>Labform Pro:</strong> Wenn du unter 18 bist, brauchst du für ein Abo die Zustimmung deiner Eltern.</li>
+      </ul>
+      <p>
+        Unter 18 und ab 65 passt Labform Vorschläge an das Alter an: Unter 18 ordnet es den BMI nach Alters-Perzentilen ein,
+        bietet Abnehmen nur bei Übergewicht für das Alter an (höchstens 0,9 kg pro Woche) und plant Training ohne
+        Maximalversuche und mit mindestens 2 Wiederholungen Reserve. Ab 65 bietet es Abnehmen langsamer und bei einem
+        niedrigen BMI gar nicht an, setzt mindestens 1.000 kcal am Tag an und ergänzt Gleichgewichtsübungen. Für alle gilt:
+        kein Tagesziel unter 800 kcal.
+      </p>
+
+      <h2>Ergebnisse der KI</h2>
+      <p>
+        Die KI-Funktionen (Befunde auslesen, Mahlzeiten erfassen, Wochenrückblick) liefern Schätzungen, die falsch oder
+        unvollständig sein können. Prüfe ausgelesene Werte und geschätzte Mahlzeiten, bevor du sie übernimmst; der
+        Wochenrückblick ist keine medizinische Beratung. Einen KI-Inhalt, der falsch, unangemessen oder gefährlich ist,
+        kannst du in der App mit „Inhalt melden“ melden.
+      </p>
+
+      <h2>Deine Daten und Sicherungen</h2>
+      <p>
+        Deine Einträge gehören dir. Weil sie auf deinem Handy liegen, gehen sie mit dem Handy oder beim Löschen der App
+        verloren, wenn du keine Sicherung hast. Lege deshalb regelmäßig eine Sicherung als Datei an oder richte die
+        Cloud-Sicherung ein. Du kannst deine Daten jederzeit exportieren und löschen.
+      </p>
+
+      <h2>Verfügbarkeit und Änderungen</h2>
+      <p>
+        Wir entwickeln Labform weiter und können Funktionen ändern, ergänzen oder einstellen, wenn es dafür einen
+        sachlichen Grund gibt (etwa geänderte Vorgaben von Google, Sicherheit oder Kosten eines Dienstes). Funktionen, die
+        du mit Labform Pro bezahlt hast, regeln die Abo-Bedingungen. Dienste über das Internet (KI, Cloud-Sicherung,
+        Lebensmittelsuche bei Open Food Facts) können zeitweise nicht erreichbar sein; die App selbst funktioniert auch
+        ohne Internet. Für manche Funktionen braucht es eine aktuelle Version der App.
+      </p>
+
+      <h2>Labform Pro</h2>
+      <p>
+        Labform Pro kaufst du über Google Play. Angebote, Preise, Testphase, Laufzeit, Kündigung und die Grenzen der
+        KI-Funktionen stehen in den Abo-Bedingungen.
+      </p>
+
+      <h2>Haftung</h2>
+      <p>
+        Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei der Verletzung von Leben, Körper oder
+        Gesundheit, nach dem Produkthaftungsgesetz und soweit wir eine Garantie übernommen haben. Bei leicht fahrlässiger
+        Verletzung einer wesentlichen Vertragspflicht, also einer Pflicht, deren Erfüllung die Nutzung von Labform erst
+        möglich macht und auf die du vertrauen darfst, haften wir nur für den vorhersehbaren, vertragstypischen Schaden.
+        Im Übrigen haften wir für leichte Fahrlässigkeit nicht. Zwingende gesetzliche Rechte, etwa bei Mängeln digitaler
+        Produkte, bleiben unberührt.
+      </p>
+
+      <h2>Datenschutz</h2>
+      <p>
+        Welche Daten Labform wann verarbeitet, wohin sie gehen und welche Rechte du hast, steht in der
+        Datenschutzerklärung.
+      </p>
+
+      <h2>Änderungen und anwendbares Recht</h2>
+      <p>
+        Ändern wir diese Bedingungen, weisen wir dich vorher darauf hin, etwa in der App. Es gilt deutsches Recht; zwingende
+        Vorschriften zum Schutz von Verbraucherinnen und Verbrauchern in dem Land, in dem du lebst, bleiben unberührt.
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        <!-- owner:name -->Fabio Amini<!-- /owner:name -->, E-Mail: <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->.
+        Die vollständigen Angaben stehen im Impressum.
+      </p>
+      <!-- use:end -->
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html">Startseite</a>
+        <a href="datenschutz.html">Datenschutzerklärung</a>
+        <a href="abo-bedingungen.html">Abo-Bedingungen</a>
+        <a href="konto-loeschen.html">Konto löschen</a>
+        <a href="impressum.html">Impressum</a>
+      </footer>
+    </div>
+  </body>
+</html>

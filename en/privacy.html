@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy – Labform</title>
+    <meta name="description" content="How Labform handles your data: on your phone, on the Labform server and with the AI." />
+    <link rel="icon" href="../labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../site.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="index.html"><img src="../labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+        <a class="lang" href="../datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+      </header>
+
+      <!-- English translation of docs/site/datenschutz.html: change both together.
+           The part between privacy:start and privacy:end is also the English page inside the app (public/en/privacypolicy.html).
+           Change it only here, then run `npm run privacy:sync`; a unit test fails while both differ.
+           Inside it only https: links: the screen Health Connect shows opens neither mailto: nor relative links. -->
+      <main class="doc">
+      <!-- privacy:start -->
+      <h1>Privacy policy</h1>
+      <p class="draft">Draft – not reviewed by a lawyer; to be reviewed before publication</p>
+      <p class="meta">Labform for Android, as of November 15, 2026 (version 1.2.1)</p>
+
+      <h2>In short</h2>
+      <p>
+        The app stores what you enter in Labform on your phone. Labform comes in two editions: as a test version (beta)
+        that testers receive directly, and in the Google Play Store with the Labform Pro subscription.
+      </p>
+      <ul>
+        <li>
+          <strong>Test version:</strong> no account, no server. Your entries leave the phone only when you trigger it: when
+          you use the optional AI features with your own Gemini key, when you share a backup, or when you send feedback or
+          an error report by email.
+        </li>
+        <li>
+          <strong>Play Store version:</strong> It signs in to the Labform server in the EU with a random Labform ID,
+          without a name and without an email address. The AI features of Labform Pro run through this server, and so do
+          an account with an end-to-end encrypted cloud backup that only you can read (if you want one), the invitations
+          under “Invite friends” and, if you turn them on, usage statistics and crash reports without health values. The RevenueCat service
+          checks whether you have Labform Pro (see “Labform Pro”).
+        </li>
+      </ul>
+      <p>Labform shows no ads and contains no advertising or analytics services from other companies.</p>
+
+      <h2>Controller</h2>
+      <p>
+        <!-- owner:name -->Fabio Amini<!-- /owner:name --><br />
+        <!-- owner:address --><span class="placeholder">[ANSCHRIFT – vor Veröffentlichung eintragen]</span><!-- /owner:address --><br />
+        Email: <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email -->
+      </p>
+
+      <h2>Data on your phone</h2>
+      <p>
+        Labform saves the following in the app’s storage: your workouts (with your answers on soreness, joints and “Not
+        my day today”), your weight and body values, your body
+        measurements and progress photos, your vitals (resting
+        heart rate, blood pressure, sleep, HRV, heart rate, oxygen saturation, steps, calories and more), your watch’s
+        workouts, your checklist with your daily goals, your food diary (meals with foods, amounts and nutrients, quick adds,
+        water), your own foods, recipes, saved meals and favorites, the details about yourself (sex, year of
+        birth, height; for the training plan, the nutrition goals and reference values), your nutrition goals, products Open Food Facts returned (see “Foods and barcodes”), lab reports with
+        their values and photos, your weekly reports, your
+        consents and your settings. The app stores your Gemini key (test version only) in Android’s protected storage. In
+        the Play Store version, it also remembers its sign-in to the Labform server; the last known status of your
+        subscription with your Labform ID, so that Labform Pro also works without internet; whether it has already read the
+        invite referrer from Google Play (see “Invite friends”); crash reports not sent yet (see the section on crash reports); and, if you have set up the cloud backup, its key in
+        Android’s protected storage. Android’s automatic backup is turned off; your data only gets into a cloud through
+        Labform’s cloud backup, if you set it up.
+      </p>
+      <p>
+        The controller does not receive this data. It stays stored until you delete it in the app or uninstall the app. The
+        app only creates a backup or a CSV export when you want it to, and passes the file through Android’s share menu to
+        wherever you send it. Progress photos only go into a backup if you include them when you export it; lab report
+        photos never do.
+      </p>
+      <p>
+        If you turn on “Lock photos”, your progress photos open only after your phone’s unlock (fingerprint, face or PIN,
+        pattern, password). Android checks it; Labform only learns whether it worked. Labform never sees biometric data
+        and neither stores nor sends it; it never leaves your phone. While the photos are unlocked, Labform blocks
+        screenshots of them.
+      </p>
+      <p>
+        If you import your weight history from a file (for example the export of Samsung Health or your scale’s app), you
+        pick the file yourself in Android’s file picker. Labform reads it only on your phone and takes only the date, time,
+        weight and body fat from it; it neither stores the file itself nor uploads it anywhere.
+      </p>
+
+      <h2>Health Connect</h2>
+      <p>If you connect Health Connect, Labform reads these values, read-only, for example from your watch or your scale:</p>
+      <ul>
+        <li>Body: weight, body fat, basal metabolic rate (BMR)</li>
+        <li>Sleep and recovery: sleep, resting heart rate, heart rate variability (HRV), oxygen saturation, respiratory rate</li>
+        <li>Heart and circulation: heart rate, VO2max (Labform does not read blood pressure from Health Connect; you enter it yourself)</li>
+        <li>Activity: steps, distance, active and total calories, floors, workouts (type, duration, calories, distance)</li>
+        <li>Nutrition: calories eaten and water drunk per day, for example from your nutrition app</li>
+      </ul>
+      <p>
+        When you connect, Labform reads the last 30 days. If you also allow older data in Health Connect, it reads up to
+        12 months back once. If no app writes a resting heart rate, Labform estimates it from your watch’s heart rate.
+      </p>
+      <p>
+        Labform uses the values for your history, your daily goals, the readiness score and the notes on your recovery (a
+        clearly raised respiratory rate lowers the readiness, the oxygen saturation is only shown next to your own average,
+        and so are your watch’s workouts of the day before), and stores them on
+        this device. Labform writes nothing to Health Connect, sells no data and does not use it for advertising. Values
+        from Health Connect go to no AI, not even into the weekly report; they only get into a cloud backup
+        end-to-end encrypted. “Disconnect” in Settings ends the sync; you can delete imported entries one by one.
+      </p>
+
+      <h2>Foods and barcodes</h2>
+      <p>
+        The foods of the German Nutrient Database (BLS 4.0, Max Rubner-Institut) are inside the app; searching them and your
+        own foods stays on the phone.
+      </p>
+      <p>
+        <strong>Open Food Facts (optional):</strong> For branded products, Labform can ask the free database Open Food Facts
+        (Open Food Facts, France, https://world.openfoodfacts.org). Before the first request, the app asks whether it may;
+        you can change your answer at any time under “Nutrition › Settings › Online foods”. A request sends your search term
+        or the barcode and, as with any connection, your IP address to Open Food Facts; no Labform ID, no health values and
+        no entries. Labform keeps products it found on the phone for up to 30 days and loads no images. The legal basis is
+        your consent (Art. 6(1)(a) GDPR). Privacy at Open Food Facts: https://world.openfoodfacts.org/privacy
+      </p>
+      <p>
+        <strong>Barcode scanner:</strong> Labform reads the barcode with the camera right on the phone, using Google’s image
+        recognition ML Kit, which is part of the app. Android asks for the camera permission first. Camera images are
+        neither saved nor sent. ML Kit sends Google technical diagnostics while scanning (device model, Android and app
+        version, a random identifier of this installation, duration and error codes of the recognition), no images, no
+        barcodes and no health values. Privacy at Google: https://policies.google.com/privacy
+      </p>
+
+      <h2>Optional AI features</h2>
+      <p>Three features use an AI from Google, each only after your explicit consent in the app:</p>
+      <ul>
+        <li><strong>Reading a lab report:</strong> The photos or the PDF of your lab report go to the AI, with everything on them.</li>
+        <li>
+          <strong>Weekly report:</strong> A summary of your week goes to the AI, made only of what you entered in Labform
+          yourself: workouts, sets per muscle, personal bests, weight trend, body measurements, the sleep, resting heart
+          rate, HRV and blood pressure values you entered (blood pressure only compared with your own average), readiness,
+          nutrition from your diary (calories, protein, water per day), how often you completed the items on your
+          checklist, with their names, and lab values outside the lab range. Values from Health Connect are not sent.
+          Whatever you didn’t log in a week is simply missing. Photos and notes are not sent.
+        </li>
+        <li>
+          <strong>AI tracking (logging a meal):</strong> The photo of your meal and/or your description go to the AI,
+          together with the app’s language. The app first makes the photo smaller, at most 1024 pixels, and saves it anew
+          without location or camera data (EXIF); it stores it nowhere, it stays in memory only until you close the
+          screen. What comes back is an estimate: foods, amounts and nutrition values. Only what you check and accept on the
+          confirmation page is logged; the app itself, not the AI, looks up the matching foods.
+        </li>
+      </ul>
+      <p>
+        This involves processing health data (what you eat can also say something about your health). The legal basis is
+        your explicit consent (Art. 6(1)(a) and Art. 9(2)(a) GDPR), a separate one for each feature. You can withdraw it at
+        any time in Settings under “Privacy”; the withdrawal applies from then on. Without consent, you enter values or
+        search for foods yourself.
+      </p>
+      <p>
+        <strong>Play Store version, with Labform Pro:</strong> The data goes encrypted to the Labform server (see below) and from there to Google Cloud (Vertex AI). The AI
+        runs in the EU: Google processes the requests in data centers in EU member states, as a processor for the controller
+        (Google Cloud EMEA Limited, Ireland). Google does not cache requests and responses (caching is turned off), does not
+        log them and does not use them to train its models; under its terms, however, Google may log requests for a limited
+        time to detect abuse. Access from countries outside the EU is based on the European Commission’s standard
+        contractual clauses in
+        <a href="https://cloud.google.com/terms/data-processing-addendum">Google Cloud’s data processing agreement</a>
+        (Art. 46(2)(c) GDPR).
+      </p>
+      <p>
+        The Labform server only passes the data on and stores no photos, PDFs, descriptions, results or reports; the
+        controller does not see them either. The server only counts how often you have used the features, for the usage
+        limits (for AI tracking at most 15 analyses a day and 300 in 30 days), and deletes these counters after 31 days.
+      </p>
+      <p>
+        <strong>Test version, with your own Gemini key:</strong> The data goes encrypted directly from your phone to Google’s Gemini API; the controller does not
+        receive it. Processing at Google is governed by the terms you agreed with Google for your key: the
+        <a href="https://ai.google.dev/gemini-api/terms">Gemini API Terms of Service</a> and the
+        <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. Under these terms, for users in the European
+        Economic Area, Switzerland and the United Kingdom, the data rules of the paid services apply even without a billing
+        account: Google does not use requests and responses to improve its products, but stores them for a limited time to
+        detect abuse. In the process, they may be stored temporarily in any country in which Google operates facilities.
+      </p>
+
+      <p>
+        <strong>Report content:</strong> Under a weekly report, the AI estimate of a meal and values read from a lab
+        report, you report AI content that is wrong, inappropriate or dangerous with “Report content”, without leaving the
+        app. The report goes to the Labform server (see below) with the feature, the reason, your comment if you write one,
+        the app version, the AI model, your Labform ID and the time. The app only sends the AI text, cut to at most 500
+        characters, if you tick the box to send it along; it may contain values from your entries. The reports help the
+        controller find and fix mistakes of the AI and meet Google Play’s requirements for AI content (legitimate interest,
+        Art. 6(1)(f) GDPR); for the AI text sent along, the legal basis is your explicit consent given with the tick (Art.
+        9(2)(a) GDPR). Without a connection the report waits on the phone; in the test version without the Labform server it
+        stays there until you switch to the Play Store version. The server deletes reports after 12 months, or earlier with
+        “Delete data on the server”.
+      </p>
+
+      <h2>The Labform server (Play Store version)</h2>
+      <p>
+        The controller runs the Labform server in a data center in Frankfurt am Main (region eu-central-1) at Supabase
+        (Supabase Pte. Ltd., Singapore), which acts as a processor. For operations and support, Supabase may also process
+        data in Singapore and in the USA; this is based on the European Commission’s standard contractual clauses in
+        <a href="https://supabase.com/legal/dpa">Supabase’s data processing agreement</a> (Art. 46(2)(c) GDPR). The
+        connection to the server is always encrypted.
+      </p>
+      <p>
+        <strong>Labform ID:</strong> Once you have given your age and are at least 16 (see "Minors"), the app signs in to the server without you entering anything. The
+        server assigns a random Labform ID and stores it with the times of sign-in, plus, for this phone’s sign-in, the most
+        recently used IP address and the device type. With this ID, the server provides you with the AI features of Labform
+        Pro and the cloud backup, and it asks RevenueCat whether you have Labform Pro; it remembers the answer for up to one
+        hour. The legal basis is providing the app you use (Art. 6(1)(b) GDPR).
+      </p>
+      <p>
+        If no app has signed in with a Labform ID without an account for 12 months, the server deletes that ID with all of
+        its data; when you open the app, it renews its sign-in regularly. If you sign in to your account with “I already use
+        Labform” or after “Sign out”, the app deletes the Labform ID without an account that the phone had until then,
+        together with its data on the server.
+      </p>
+      <p>
+        <strong>Minimum version and updates:</strong> At launch, the app asks the server without signing in which app
+        version it needs at least. Whether there is an update, it asks the Play Store app on the phone; according to Google,
+        device metadata, the app version and the installed modules go to Google Play for this, processed under the
+        <a href="https://play.google/play-terms/">Google Play Terms of Service</a>. If your version is older than the
+        minimum version, Google Play shows the update right away; otherwise it offers the update at most every 3 days.
+      </p>
+      <p>
+        <strong>Logs:</strong> Supabase logs every request to the server with the time, the address called, the result, the
+        IP address and the approximate location derived from it, details about the app and device, and the Labform ID, and
+        deletes these logs after 7 days at most. They serve the operation and security of the server (legitimate interest,
+        Art. 6(1)(f) GDPR). The server’s functions themselves only log result codes, durations and quantities, no content
+        and no Labform ID.
+      </p>
+
+      <h2>Account and cloud backup (optional, Play Store version)</h2>
+      <p>
+        Under “Settings › Cloud backup” you can create an account and set up a cloud backup, free of charge, for example for
+        switching phones.
+      </p>
+      <p>
+        <strong>Account:</strong> For this, you enter your email address. The server sends you a code to confirm it; on a
+        new phone, you sign in the same way. The code is sent on the controller’s behalf by the email service Mailgun
+        (Mailgun Technologies, Inc., USA) through its servers in the EU; access from the USA is based on the European
+        Commission’s standard contractual clauses (Art. 46(2)(c) GDPR). The Labform server stores your email address with
+        your Labform ID.
+      </p>
+      <p>
+        <strong>End-to-end encryption:</strong> The app encrypts the backup on your phone before it is uploaded
+        (AES-256-GCM), with a random key. It encrypts this key twice: with your backup password and with your recovery key.
+        The server holds only the encrypted backup (the newest and the previous one) and the two encrypted versions of the
+        key. Your password and your recovery key never leave your phone, and the key leaves it only encrypted. No one but you
+        can read the backup, not even the controller or Supabase. If you lose both your password and your recovery key, the
+        backup can no longer be opened. If you change the password or the recovery key, the app encrypts the backup with a
+        new key; after that, the old password and the old recovery key no longer open it.
+      </p>
+      <p>
+        The backup contains the same as a backup file, that is, your entries and health values, without lab report or progress photos.
+        The app backs up automatically when something has changed, at most once every 12 hours, after an import and when you
+        tap “Back up now”. The legal basis is providing the feature you set up (Art. 6(1)(b) GDPR) and, for the health
+        data in it, your explicit consent (Art. 9(2)(a) GDPR), which you give with “Consent and continue” when you set it up
+        or with “Consent and restore” on a new phone; the app stores it with the date and shows it under “Settings › Privacy”.
+        You withdraw it by deleting the data on the server (see below). “Sign out” ends the sign-in on this phone and stops
+        the automatic backup; the account and backup stay on the server until you delete them.
+      </p>
+
+      <h2>Usage statistics (optional, Play Store version)</h2>
+      <p>
+        Only if you turn on “Share usage statistics (no health values)”, on the welcome screen or under “Settings › Privacy”,
+        does the app send fixed events to the Labform server: which steps of the introduction you see and whether you
+        complete them, when and where the Labform Pro offer appears, whether you start a trial or buy (annual subscription,
+        monthly subscription or founder offer), whether “Restore purchases” found anything, which locked Pro feature you tap,
+        whether you set up the cloud backup and whether a restore worked, whether you share your invite link or copy your
+        invite code, whether a redeemed invite code was accepted, and when you open the app. Added to this are your Labform
+        ID, the time and the app version. Never included are health values, entries, texts or invite codes.
+      </p>
+      <p>
+        The events wait on the phone and go out in batches, at most once a minute and when you leave the app. They show the
+        controller which steps work well. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG, the German
+        Telecommunications Digital Services Data Protection Act). If you turn the statistics off, the app sends
+        nothing more and deletes whatever is still waiting on the phone. The server deletes sent events after 13 months, or
+        earlier with “Delete data on the server”.
+      </p>
+
+      <h2>Crash reports (optional, Play Store version)</h2>
+      <p>
+        Only if you turn on “Send crash reports (no health values)” under “Settings › Privacy” (it is off at first) does the
+        app send a report to the Labform server when an error occurs, so that the controller notices and fixes errors. The
+        report contains the error message and the place in the program code where the error occurred, the app version, the
+        Android version and the device type (such as Pixel 7), plus your Labform ID and the time. Before it leaves the
+        phone, the app removes all numbers, texts in quotation marks, email addresses and parameters of web addresses from
+        the error message. Never included are health values, entries, names, notes or the page that was open.
+      </p>
+      <p>
+        Each error goes out at most once per app start, shortly after it occurred or when you leave the app; without
+        internet it waits on the phone. The legal basis is your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), which you can
+        withdraw at any time with the same switch; the app then sends nothing more and deletes whatever is still waiting on
+        the phone. The server deletes crash reports after 90 days, or earlier with “Delete data on the server”. “Report
+        errors” by email (see below) remains available.
+      </p>
+
+      <h2>Invite friends (Play Store version)</h2>
+      <p>
+        Under “Settings › Invite friends” you share an invite link or your invite code. If someone starts a Labform Pro
+        subscription with it, you both get a free month of Labform Pro as soon as the first payment has come in; the details
+        are in the subscription terms.
+      </p>
+      <p>
+        <strong>What the server stores:</strong> with your Labform ID, your code, as soon as you open “Invite friends”; if
+        you redeem a code, the Labform ID of the person who invited you, and the time; after the first payment, when it came
+        in, and for both of you, whether and until when the free month applies. The server keeps the months your invitations
+        have earned you with your Labform ID even if the invited person deletes their data, then without their Labform ID:
+        for the limit of 12 months a year and the counter in the app. The person who invited you only sees in the app how
+        many friends have redeemed their code and how many months they have received themselves, never who. To stop codes
+        from being guessed, the server counts the attempts to redeem a code (at most 10 a day) and deletes these counters
+        after 31 days.
+      </p>
+      <p>
+        <strong>Invite link and Google Play:</strong> The link leads to Labform in the Play Store and passes the code on as
+        the referrer. On first launch, the app asks the Play Store app on your phone once for this referrer (Play Install
+        Referrer API). It takes only a Labform code from it, sends the code to the Labform server to be redeemed and discards
+        the rest of the referrer. If the phone is offline at that moment, the app keeps the code for at most 7 days until it
+        is redeemed; if there is no code in the referrer, nothing goes to the server. You can also enter a code yourself in
+        the first 7 days. A code only counts before your first payment: when you redeem it, the server therefore asks
+        RevenueCat, with your Labform ID, whether there has already been a payment; if RevenueCat can’t answer that at the
+        moment, the code doesn’t count yet.
+      </p>
+      <p>
+        <strong>The free month:</strong> After a payment, RevenueCat reports it to the Labform server with the Labform ID. If
+        it is the first payment of an invited person, the server checks it with RevenueCat and has RevenueCat credit the
+        month to both of you: if a subscription is running on Google Play, its next payment is pushed back by one month;
+        otherwise, RevenueCat unlocks Labform Pro for one month. For this, only the Labform IDs and the credit go to
+        RevenueCat (see “Labform Pro”).
+      </p>
+      <p>
+        The legal basis is carrying out the invitation offer you take part in (Art. 6(1)(b) GDPR); reading the referrer
+        once is strictly necessary for the invitation through which you installed Labform (§ 25(2) no. 2 TDDDG). The
+        data stays until you delete the data on the server; then your code, the code you redeemed and the months your
+        invitations have earned you are deleted. If someone has redeemed your code, their entry stays without your Labform
+        ID, so that this person still gets their month.
+      </p>
+
+      <h2>Delete data on the server</h2>
+      <p>
+        In the app: “Settings › Cloud backup › Delete account and cloud data” (with an account) or “Delete data on the
+        server” (without an account). After you have typed “DELETE”, the server immediately deletes everything linked to your
+        Labform ID: the cloud backup, the account with the email address, the usage statistics, the crash reports, the AI reports, the counters of the AI
+        features, your invite code, the code you redeemed and the months your invitations have earned you, and the Labform
+        ID itself, and your consent to the cloud backup counts as withdrawn. The data on your phone stays; the app carries
+        on with a new Labform ID. Supabase’s logs expire after 7 days at most. You cancel a Labform Pro subscription
+        separately in the Play Store.
+      </p>
+      <p>
+        Without the app, write to <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> with the subject “Labform: Delete account”, giving the email address
+        of your account or your Labform ID. The controller then deletes the same data, on request also your data at
+        RevenueCat, and confirms this to you within one month.
+      </p>
+
+      <h2>Labform Pro (Play Store version)</h2>
+      <p>
+        <strong>Purchase through Google Play:</strong> You buy Labform Pro from Google Play; the contracting party for the
+        purchase is Google Commerce Limited (Ireland). You give your payment details only to Google; the controller does not
+        receive them. The <a href="https://policies.google.com/privacy">Google Privacy Policy</a> applies to the purchase.
+      </p>
+      <p>
+        <strong>RevenueCat:</strong> The app and the Labform server use the RevenueCat service (RevenueCat, Inc., 1032 E
+        Brandon Blvd #3003, Brandon, FL 33511, USA), which acts as a processor for the controller, to check whether you have
+        Labform Pro. At launch, on purchase and when your subscription changes, the following goes to RevenueCat:
+      </p>
+      <ul>
+        <li>your random Labform ID (see “The Labform server”); it contains neither your name nor your email address,</li>
+        <li>your purchase status: which offer you have, when it started, renews or ends, a trial and the purchase confirmation from Google Play,</li>
+        <li>for an invitation, the credit of the free month: a payment of your subscription pushed back by one month, or Labform Pro for one month,</li>
+        <li>device and store data such as app version, Android version, language, country and currency of the store.</li>
+      </ul>
+      <p>
+        Your entries and health values never go to RevenueCat. From the IP address, RevenueCat determines at most the country
+        and does not store the address. The purposes are unlocking Labform Pro for you and managing your subscription
+        (Art. 6(1)(b) GDPR), and revenue statistics for the controller, such as how many subscriptions there are
+        (legitimate interest, Art. 6(1)(f) GDPR); the controller learns nothing about your use of the app from this.
+        RevenueCat processes the data in the USA; the transfer is based on the European Commission’s standard contractual
+        clauses in <a href="https://www.revenuecat.com/dpa">RevenueCat’s data processing agreement</a> (Art. 46(2)(c)
+        GDPR).
+      </p>
+      <p>
+        <strong>Rating on Google Play:</strong> After a few workouts, the app may ask Google Play to show its rating card.
+        Stars and text go directly to Google Play; the controller does not receive them through the app and does not learn
+        whether you have left a rating. Whether you leave a rating is up to you.
+      </p>
+      <p>
+        <strong>Reminder before the trial ends:</strong> This is a notification that the app schedules on your phone; nothing
+        leaves the app for it.
+      </p>
+
+      <h2>Feedback and error reports</h2>
+      <p>
+        You can give feedback through the survey in the app. Labform itself sends nothing:
+        “Send by email” opens your own email app (or the share menu) with your answers, and you decide whether to send the
+        email. Usage figures, such as how many workouts and entries there are and on how many days you have used the app,
+        are only included in the email if you tick the box for them. They never contain health values, names, notes or
+        dates.
+      </p>
+      <p>
+        If an error occurs in the app, Labform stores the error message with the time, the app version and the page that was
+        open, only on this device, and at most the last 20. They only leave the phone if you send them by email yourself
+        under “Settings › About Labform › Report errors”; after that, the app deletes them. In the Play Store version they
+        also go to the Labform server, cleaned, as crash reports if you have turned that on (see the section on crash reports).
+      </p>
+      <p>
+        If Health Connect is connected, the app adds the sync details to this email: per data type, how many entries were
+        read on how many of the last 30 days, the day of the newest value, the names of the apps that wrote them, error
+        messages and how far the older data has been read, but no health values. You can see them beforehand in the
+        Health Connect settings under “Sync details”.
+      </p>
+      <p>
+        The emails go to <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> and are processed there in Gmail, a Google service. They come from your own
+        address, so they are not anonymous. They are used only to improve Labform and are deleted as soon as they are no
+        longer needed for that. The legal basis is your consent, which you give by sending (Art. 6(1)(a) GDPR).
+      </p>
+
+      <h2>No ads, no analytics services</h2>
+      <p>
+        Labform shows no ads and contains no advertising or analytics services from other companies; usage statistics and
+        crash reports exist only with your consent (see above). Only the barcode scanner (ML Kit) sends Google technical
+        diagnostics when you use it (see “Foods and barcodes”). The test version only connects to the internet when you start an AI feature, let it
+        ask Open Food Facts (see “Foods and barcodes”) or open a link, for example to the page for your Gemini key. At launch and when you return to the app, the Play Store
+        version also connects to the Labform server (sign-in and, if set up, the automatic cloud backup, plus the minimum
+        version) and to Google Play and RevenueCat, to handle purchases, check your subscription and ask for updates. On first launch, it also asks the Play Store app on
+        the phone once for the invite referrer (see “Invite friends”).
+      </p>
+
+      <h2>Minors</h2>
+      <p>
+        Labform asks once for your birth month and year (nothing chosen in advance) and keeps both on your phone only; they
+        go to no one. They decide which features the app offers:
+      </p>
+      <ul>
+        <li><strong>At every age:</strong> everything that stays on the phone – training, nutrition, body, lab values,
+          reminders, Health Connect and the backup file.</li>
+        <li><strong>From 16:</strong> the account with cloud backup, the sign-in with the Labform ID, usage statistics and
+          crash reports. They rest on your consent, which in Germany you can give yourself from 16 (Art. 8 GDPR); under 16
+          Labform does not offer them, and there is no procedure for parental consent.</li>
+        <li><strong>From 18:</strong> the AI features, also with your own Gemini key – the terms of the AI services allow them
+          from 18 only.</li>
+        <li><strong>Without an age</strong> the features from 16 and from 18 stay off until you give your age
+          (Settings › Age).</li>
+        <li><strong>Under 13</strong> Labform sends no entries, no health data and no identifier to the Labform server or to
+          AI services. What every installation of the Play Store version needs technically – asking the server for the
+          minimum version, Google Play and RevenueCat for purchases and updates – is described in the sections above.</li>
+      </ul>
+      <p>
+        If you are under 18, you need your parents' consent for a Labform Pro subscription. If the controller learns that
+        someone under 16 has an account or data on the server, he deletes them; parents can write to the address under
+        "Controller". Under 18 and from 65 Labform also adapts its suggestions to the age (calorie goals, pace of losing
+        weight, training); no data is sent for that.
+      </p>
+
+      <h2>How long data is stored</h2>
+      <ul>
+        <li>Data in the app: until you delete it or uninstall the app. “Delete all blood work data” removes lab reports, values and lab report photos.</li>
+        <li>Products from Open Food Facts on the phone: 30 days (an unknown barcode 1 day), at most 300.</li>
+        <li>Error log: at most the last 20 errors; each one is deleted as soon as you send it in a report.</li>
+        <li>Data sent to the AI: in the Play Store version, neither the Labform server nor Google stores photos, PDFs, descriptions, results or reports; Google may log requests for a limited time to detect abuse. In the test version, Google’s terms for your key apply. The app does not store photos for AI tracking either.</li>
+        <li>Counters of the AI features on the Labform server: 31 days.</li>
+        <li>Labform ID without an account: until you delete it or sign in to your account on the phone, at the latest 12 months after an app last signed in with it.</li>
+        <li>Account and cloud backup: until you delete them (in the app or by email); each new backup replaces the one before last.</li>
+        <li>Usage statistics: 13 months, or earlier with “Delete data on the server”.</li>
+        <li>Crash reports: 90 days on the Labform server, or earlier with “Delete data on the server”; on the phone until they are sent or you turn the switch off.</li>
+        <li>AI reports (“Report content”): 12 months on the Labform server, or earlier with “Delete data on the server”; on the phone until they are sent, at most 20.</li>
+        <li>Invitations (your code, who invited whom, the times, the status of the free months and the months your invitations have earned you): until you delete the data on the server; with a Labform ID without an account, at the latest 12 months after the last sign-in. The counters of redemption attempts: 31 days.</li>
+        <li>Invite referrer on the phone: only the note that it has been read; a code from it for at most 7 days, until it is redeemed.</li>
+        <li>Supabase logs: at most 7 days.</li>
+        <li>Emails with feedback or error reports: until they are no longer needed to improve the app.</li>
+        <li>Data at RevenueCat: as long as Labform Pro is offered; at your request, the controller deletes it earlier.</li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <p>
+        You have the rights under Art. 15 to 21 GDPR: access, rectification, erasure, restriction of processing, data
+        portability and objection. Because your entries are on your phone, you can view, change, export and delete them
+        yourself in the app; you delete the data on the Labform server under “Settings › Cloud backup”. For emails you have
+        sent and for your data on the Labform server and at RevenueCat, write to <!-- owner:email -->fabioamini4@gmail.com<!-- /owner:email --> with your Labform ID
+        (Settings › Labform Pro › Copy Labform ID). You can withdraw a consent at any time (Art. 7(3) GDPR); what happened
+        before the withdrawal remains lawful.
+      </p>
+
+      <h2>Complaints</h2>
+      <p>
+        You can lodge a complaint with a data protection supervisory authority, in particular in the EU country where you
+        live or work or where the alleged infringement took place (Art. 77 GDPR).
+      </p>
+      <!-- privacy:end -->
+      </main>
+
+      <footer class="site-footer">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Subscription terms</a>
+        <a href="terms-of-use.html">Terms of use</a>
+        <a href="../konto-loeschen.html#en">Delete account</a>
+        <a href="../impressum.html" hreflang="de" lang="de">Impressum</a>
+      </footer>
+    </div>
+  </body>
+</html>
