@@ -606,9 +606,21 @@ a:hover {
 .field-row {
   display: grid;
   align-items: end;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 0.6rem;
+  /* Two columns on a phone, so „z. B. 30“ and the unit fit; three from 30rem. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 0.6rem;
   margin-top: 0.85rem;
+}
+
+@media (min-width: 30rem) {
+  .field-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .field-row--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .field-row .field {
