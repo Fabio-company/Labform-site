@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calorie calculator for strength training: TDEE &amp; macros | Labform</title>
+    <meta
+      name="description"
+      content="Work out your calories for strength training: maintenance, a goal to build muscle or lose fat, and macros in grams. Free, no sign-up, in your browser."
+    />
+    <meta name="theme-color" content="#121212" />
+    <link rel="canonical" href="https://labform.de/en/calorie-calculator/" />
+    <link rel="alternate" hreflang="de" href="https://labform.de/kalorienrechner/" />
+    <link rel="alternate" hreflang="en" href="https://labform.de/en/calorie-calculator/" />
+    <link rel="alternate" hreflang="x-default" href="https://labform.de/en/calorie-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Labform" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Calorie calculator for strength training: TDEE &amp; macros" />
+    <meta
+      property="og:description"
+      content="Maintenance calories with a range, a daily goal to build muscle or lose fat, and protein, fat and carbohydrates in grams – with the same formulas as the Labform app."
+    />
+    <meta property="og:url" content="https://labform.de/en/calorie-calculator/" />
+    <meta property="og:image" content="https://labform.de/img/og-labform-en.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Labform: Training, nutrition, recovery and lab values in one app." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../../labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../../site.css" />
+    <!-- Without JavaScript the form could only be sent to the server (entries in the address): hidden, the text stays. -->
+    <noscript><style>#rechner { display: none; }</style></noscript>
+    <!-- The calculator: the app's own functions (src/site/, npm run site:calculator), the same file as the German page. -->
+    <script src="../../kalorienrechner/rechner.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://labform.de/en/calorie-calculator/#calculator",
+            "name": "Calorie calculator for strength training",
+            "url": "https://labform.de/en/calorie-calculator/",
+            "inLanguage": "en",
+            "description": "Works out maintenance calories with a range, a daily goal to build muscle, maintain or lose weight, and protein, fat and carbohydrates in grams. Your entries stay in your browser.",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any (in the browser)",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "publisher": { "@type": "Organization", "name": "Labform", "url": "https://labform.de/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Labform", "item": "https://labform.de/en/" },
+              { "@type": "ListItem", "position": 2, "name": "Calorie calculator", "item": "https://labform.de/en/calorie-calculator/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How accurate is the calorie calculator?",
+                "acceptedAnswer": { "@type": "Answer", "text": "As accurate as a formula can be: for most people the real need lies within the range of ±10 % shown, for some outside it. Your weight trend after two to three weeks tells you for sure." }
+              },
+              {
+                "@type": "Question",
+                "name": "How many calories do I need to build muscle?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A little more than your maintenance. The calculator plans a gain of 0.25 or 0.5 % of your body weight a week, at 80 kg about 220 or 440 kcal above maintenance. If you have trained for a while, the slower pace is the better choice." }
+              },
+              {
+                "@type": "Question",
+                "name": "How fast should I lose weight on a diet?",
+                "acceptedAnswer": { "@type": "Answer", "text": "For strength athletes 0.5 to 1 % of body weight a week is common; 0.5 % spares muscle best. The calculator takes at most 25 % off maintenance and sets at least 1,200 kcal (women) or 1,500 kcal (men), or your basal rate if that is higher; it never goes below 800 kcal." }
+              },
+              {
+                "@type": "Question",
+                "name": "How much protein do I need for strength training?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Most studies see the benefit for muscle growth up to about 1.6 g per kg of body weight, with room up to 2.2 g. The calculator plans 1.8 to 2.4 g per kg, a little more on a diet." }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need more calories on training days?",
+                "acceptedAnswer": { "@type": "Answer", "text": "A session usually burns 150 to 400 kcal extra, depending on length and effort. The calculator spreads that over the week so you have one daily goal. For weight and muscle, the weekly total is what counts most." }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my entries stored or sent anywhere?",
+                "acceptedAnswer": { "@type": "Answer", "text": "No. The calculator runs entirely in your browser. It sends nothing, stores nothing and sets no cookies; when you close the page, your entries are gone." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../"><img src="../../labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="./" aria-current="page">Calorie calculator</a>
+          <a class="lang" href="../../kalorienrechner/" hreflang="de" lang="de">Deutsch</a>
+        </nav>
+      </header>
+
+      <main class="calc-page">
+        <section class="calc-intro" aria-labelledby="calc-title">
+          <h1 id="calc-title">Calorie calculator for strength training</h1>
+          <p class="calc-lead">
+            Your maintenance calories, your daily goal to build muscle or lose fat, and your macros in grams – with training
+            and steps counted separately.
+          </p>
+          <p class="calc-privacy">Your entries stay in your browser: nothing is sent or stored.</p>
+        </section>
+
+        <noscript>
+          <p class="calc-noscript">
+            The calculator needs JavaScript. Without it you can still read below how it calculates and apply the formulas
+            yourself.
+          </p>
+        </noscript>
+
+        <form id="rechner" class="calc" novalidate aria-labelledby="calc-form-title">
+          <h2 id="calc-form-title" class="visually-hidden">Your details</h2>
+
+          <fieldset class="calc-group">
+            <legend>About you</legend>
+            <div class="field field--wide">
+              <span class="field-label" id="sex-label">Sex</span>
+              <div class="segments" role="radiogroup" aria-labelledby="sex-label" aria-describedby="sex-error">
+                <label class="segment"><input type="radio" name="sex" value="male" /><span>Male</span></label>
+                <label class="segment"><input type="radio" name="sex" value="female" /><span>Female</span></label>
+                <label class="segment"><input type="radio" name="sex" value="unspecified" /><span>Prefer not to say</span></label>
+              </div>
+              <p class="field-hint">“Prefer not to say” takes the mean of both formulas.</p>
+              <p class="field-error" id="sex-error" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="age">Age</label>
+                <div class="unit-input">
+                  <input id="age" name="age" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 30" aria-describedby="age-error" />
+                  <span class="unit">years</span>
+                </div>
+                <p class="field-error" id="age-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="height">Height</label>
+                <div class="unit-input">
+                  <input id="height" name="height" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 178" aria-describedby="height-error" />
+                  <span class="unit">cm</span>
+                </div>
+                <p class="field-error" id="height-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="weight">Weight</label>
+                <div class="unit-input">
+                  <input id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 80.5" aria-describedby="weight-error" />
+                  <span class="unit">kg</span>
+                </div>
+                <p class="field-error" id="weight-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="bodyFat">Body fat <span class="optional">(optional)</span></label>
+              <div class="unit-input unit-input--short">
+                <input id="bodyFat" name="bodyFat" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 18" aria-describedby="bodyFat-hint bodyFat-error" />
+                <span class="unit">%</span>
+              </div>
+              <p class="field-hint" id="bodyFat-hint">With body fat and at least 2 training days a week, the calculator works out the basal rate more precisely.</p>
+              <p class="field-error" id="bodyFat-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Your everyday life</legend>
+            <p class="group-lead">Work and everyday life without sport – steps and training come separately.</p>
+            <div class="cards">
+              <label class="card"><input type="radio" name="activity" value="minimal" /><span class="card-title">Barely moving</span><span class="card-text">e.g. home office, mostly sitting, under 3,000 steps a day</span></label>
+              <label class="card"><input type="radio" name="activity" value="sitting" checked /><span class="card-title">Mostly sitting</span><span class="card-text">e.g. office job, working from home, studying, a lot of driving</span></label>
+              <label class="card"><input type="radio" name="activity" value="active" /><span class="card-title">Much standing or walking</span><span class="card-text">e.g. retail, care, hospitality, workshop</span></label>
+              <label class="card"><input type="radio" name="activity" value="heavy" /><span class="card-title">Physically hard</span><span class="card-text">e.g. construction, farming, removals, warehouse</span></label>
+            </div>
+            <div class="field">
+              <label class="field-label" for="steps">Steps a day</label>
+              <select id="steps" name="steps">
+                <option value="2000">Under 3,000</option>
+                <option value="4000">3,000–5,000</option>
+                <option value="6250" selected>5,000–7,500</option>
+                <option value="8750">7,500–10,000</option>
+                <option value="11250">10,000–12,500</option>
+                <option value="14000">Over 12,500</option>
+              </select>
+              <p class="field-hint">On average, over all days. Steps count from 4,000.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Your strength training</legend>
+            <div class="field-row field-row--two">
+              <div class="field">
+                <label class="field-label" for="trainingDays">Training days a week</label>
+                <select id="trainingDays" name="trainingDays">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="minutes">Time per session</label>
+                <select id="minutes" name="minutes">
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60" selected>60 min</option>
+                  <option value="75">75 min</option>
+                  <option value="90">90 min</option>
+                  <option value="120">120 min</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint">The time you train, without changing and showering.</p>
+            <div class="field field--wide">
+              <span class="field-label" id="intensity-label">Intensity</span>
+              <div class="segments" role="radiogroup" aria-labelledby="intensity-label">
+                <label class="segment"><input type="radio" name="intensity" value="normal" checked /><span>Normal</span></label>
+                <label class="segment"><input type="radio" name="intensity" value="hard" /><span>Hard</span></label>
+              </div>
+              <p class="field-hint">Normal: several exercises with 8–15 reps, normal rests. Hard: mostly heavy compound lifts such as squats and deadlifts.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Your goal</legend>
+            <div class="segments segments--three" role="radiogroup" aria-label="Goal">
+              <label class="segment"><input type="radio" name="direction" value="maintain" checked /><span>Maintain</span></label>
+              <label class="segment"><input type="radio" name="direction" value="gain" /><span>Build muscle</span></label>
+              <label class="segment"><input type="radio" name="direction" value="lose" /><span>Lose weight</span></label>
+            </div>
+            <div class="field" id="rate-field" hidden>
+              <label class="field-label" for="rate">Pace</label>
+              <select id="rate" name="rate">
+                <option value="0.5" selected>0.5 % per week</option>
+                <option value="0.75">0.75 % per week</option>
+                <option value="1">1 % per week</option>
+              </select>
+              <p class="field-hint">In percent of your body weight a week. Losing: 0.5 % spares your muscles best. Building muscle: if you have trained for a while, 0.25 % adds less fat along the way.</p>
+            </div>
+          </fieldset>
+
+          <div class="calc-submit">
+            <button type="submit" class="button button--nutrition" disabled>Calculate</button>
+            <p class="form-error" id="form-error" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div id="ergebnis" class="calc-output" hidden></div>
+        <p id="ergebnis-status" class="visually-hidden" aria-live="polite"></p>
+
+        <aside class="calc-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">Stay on track with Labform: a food diary and goals from the same formulas</h2>
+          <p>
+            Every formula only estimates. In the Labform app you log what you eat and weigh for free and get your goals from
+            the same formulas as here; the weekly check-in shows how calories and weight trend fit together. With Labform Pro
+            your calorie goal can adapt to your real weight every week.
+          </p>
+          <div class="get">
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.amini.formkurve">
+              <img src="../../img/google-play-badge-en.png" alt="Get it on Google Play" width="646" height="250" loading="lazy" />
+            </a>
+            <p class="note">For Android 8 and newer.</p>
+          </div>
+        </aside>
+
+        <article class="calc-article doc" aria-labelledby="how-title">
+          <p class="byline">
+            By <!-- owner:name -->Fabio Amini<!-- /owner:name -->, Labform · <time datetime="2026-12-11">11 December 2026</time>
+          </p>
+
+          <h2 id="how-title">How the calorie calculator works</h2>
+          <p>
+            Your calorie needs are made of four parts that the calculator shows one by one: basal rate, everyday life,
+            steps and training. Counted separately, nothing counts twice – a common mistake when you pick a high activity
+            factor and then add your training on top.
+          </p>
+          <p>
+            <strong>Basal rate.</strong> This is the energy your body needs at rest. The calculator uses the Mifflin-St Jeor
+            equation: 10 × weight in kg + 6.25 × height in cm − 5 × age, plus 5 for men and minus 161 for women; with
+            “Prefer not to say”, the mean of both. In comparison studies it is the most accurate of the simple formulas. If
+            you know your body fat and train at least twice a week, you get the mean of Mifflin-St Jeor and the Cunningham
+            equation (500 + 22 × fat-free mass). Cunningham works with lean mass instead of total weight, so it fits people
+            with a lot of muscle better. The calculator takes the mean because body fat scales can be off by several
+            percentage points.
+          </p>
+          <p>
+            <strong>Everyday life.</strong> Work and daily life without sport are in the PAL value (physical activity
+            level) that multiplies the basal rate: 1.3 for barely moving, 1.4 for mostly sitting, 1.5 for much standing or
+            walking, 1.7 for physically hard work. The values are lower than in many tables on purpose, because those
+            usually include sport already. Digestion is included.
+          </p>
+          <p>
+            <strong>Steps.</strong> Almost everyone walks about 4,000 steps a day in passing; those are part of everyday
+            life. Every step beyond counts extra: about 0.33 kcal per kg of body weight and 1,000 steps. At 80 kg and
+            10,000 steps a day that is about 160 kcal.
+          </p>
+          <p>
+            <strong>Training.</strong> Strength training counts by its MET value from the Compendium of Physical
+            Activities: 3.5 for normal training with several exercises, 5.0 for heavy compound lifts. The calculator only
+            counts the part above resting, (MET − 1) × weight × hours, and spreads the week over every day. Three sessions
+            of 60 minutes at 80 kg come to just under 90 kcal a day on average – less than many people think.
+          </p>
+
+          <h2>Calories to build muscle</h2>
+          <p>
+            Muscle grows best with a small surplus. The calculator plans a gain of 0.25 or 0.5 % of your body weight a
+            week. One kilogram of body weight is about 7,700 kcal; at 80 kg and 0.5 % that is about 440 kcal above
+            maintenance, at 0.25 % about 220 kcal. Beginners build muscle faster and can use the higher pace. If you have
+            trained for a few years, the slower pace adds less fat along the way. A bigger surplus brings hardly more muscle,
+            but more fat that you will have to lose later.
+          </p>
+
+          <h2>Calories for a diet</h2>
+          <p>
+            To lose weight, the calculator takes 0.5, 0.75 or 1 % of your body weight a week, depending on the pace. Slower
+            is usually better for strength athletes: studies show strength and muscle are best preserved at 0.5 % a week. A
+            deficit takes at most 25 % of maintenance, and the daily goal is at least 1,500 kcal for men and 1,200 kcal for
+            women, or the basal rate if that is higher. The calculator never goes below 800 kcal, because that counts as a
+            very low calorie diet that belongs under medical supervision.
+          </p>
+          <p>
+            Keep protein high on a diet and keep training heavy: that tells your body to keep its muscle. For teenagers
+            under 18 the calculator offers losing weight only if they are clearly overweight and recommends a doctor's support; from
+            65 it calculates more slowly and with at least 1,000 kcal. With a BMI below 18.5 it does not offer losing weight.
+          </p>
+
+          <h2>Why every formula only estimates</h2>
+          <p>
+            Even the best formula doesn't know your metabolism. Mifflin-St Jeor lies within 10 % of the measured basal rate
+            for about four in five people, and further off for the rest (Frankenfield et al. 2005). On top come estimation errors for steps, training
+            and everyday life. That is why the calculator shows a range of ±10 % around your needs.
+          </p>
+          <p>
+            Your body gives the better number: eat roughly your daily goal for two to three weeks and watch the trend of
+            your weight, not single days – those easily vary by a kilo through water and gut content. If the trend stays
+            flat while maintaining, the number fits. If it rises or falls, adjust in steps of 100 to 200 kcal.
+          </p>
+
+          <h2>Protein in strength training</h2>
+          <p>
+            For building muscle, eating enough protein matters most. A large analysis of studies (Morton et al. 2018) sees
+            the benefit up to about 1.6 g per kg of body weight, with room up to 2.2 g. The International Society of Sports
+            Nutrition names 1.4 to 2.0 g per kg for people who train. On a diet it may be more, because the body then breaks
+            down muscle more readily. The calculator plans 1.8 to 2.4 g per kg, about 2.2 g when losing. Above a BMI of 30 it
+            relates protein to fat-free mass or to the weight at BMI 25, because fat tissue needs little protein. Fat is planned at
+            no less than 20 % of calories and 0.6 g per kg; carbohydrates get the rest – they fuel hard training.
+          </p>
+          <p class="notice">
+            <strong>Not medical advice.</strong> The calculator gives estimates by recognised formulas. During pregnancy and
+            breastfeeding, with illnesses such as kidney disease, or with an eating disorder, planning belongs in the hands
+            of a doctor.
+          </p>
+
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <details>
+              <summary>How accurate is the calorie calculator?</summary>
+              <p>
+                As accurate as a formula can be: for most people the real need lies within the range of ±10 % shown, for
+                some outside it. Your weight trend after two to three weeks tells you for sure.
+              </p>
+            </details>
+            <details>
+              <summary>How many calories do I need to build muscle?</summary>
+              <p>
+                A little more than your maintenance. The calculator plans a gain of 0.25 or 0.5 % of your body weight a
+                week, at 80 kg about 220 or 440 kcal above maintenance. If you have trained for a while, the slower pace is
+                the better choice.
+              </p>
+            </details>
+            <details>
+              <summary>How fast should I lose weight on a diet?</summary>
+              <p>
+                For strength athletes 0.5 to 1 % of body weight a week is common; 0.5 % spares muscle best. The calculator
+                takes at most 25 % off maintenance and sets at least 1,200 kcal (women) or 1,500 kcal (men), or your basal
+                rate if that is higher; it never goes below 800 kcal.
+              </p>
+            </details>
+            <details>
+              <summary>How much protein do I need for strength training?</summary>
+              <p>
+                Most studies see the benefit for muscle growth up to about 1.6 g per kg of body weight, with room up to
+                2.2 g. The calculator plans 1.8 to 2.4 g per kg, a little more on a diet.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need more calories on training days?</summary>
+              <p>
+                A session usually burns 150 to 400 kcal extra, depending on length and effort. The calculator spreads that
+                over the week so you have one daily goal. For weight and muscle, the weekly total is what counts most.
+              </p>
+            </details>
+            <details>
+              <summary>Are my entries stored or sent anywhere?</summary>
+              <p>
+                No. The calculator runs entirely in your browser. It sends nothing, stores nothing and sets no cookies; when
+                you close the page, your entries are gone.
+              </p>
+            </details>
+          </section>
+
+          <h2>Sources</h2>
+          <ul class="sources">
+            <li>Mifflin MD, St Jeor ST et al. (1990): A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition.</li>
+            <li>Cunningham JJ (1980): A reanalysis of the factors influencing basal metabolic rate in normal adults. American Journal of Clinical Nutrition.</li>
+            <li>Frankenfield D, Roth-Yousey L, Compher C (2005): Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. Journal of the American Dietetic Association.</li>
+            <li>FAO/WHO/UNU (2004): Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation.</li>
+            <li>Herrmann SD et al. (2024): 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science.</li>
+            <li>Jäger R et al. (2017): International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition.</li>
+            <li>Morton RW et al. (2018): A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. British Journal of Sports Medicine.</li>
+            <li>Helms ER et al. (2014): Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. Journal of the International Society of Sports Nutrition.</li>
+            <li>Iraki J et al. (2019): Nutrition recommendations for bodybuilders in the off-season. Sports.</li>
+            <li>Commission Delegated Regulation (EU) 2017/1798: total diet replacement for weight control (800 to 1,200 kcal; below that, very low calorie diets).</li>
+          </ul>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <a href="../">Home</a>
+        <a href="../privacy.html">Privacy policy</a>
+        <a href="../terms.html">Subscription terms</a>
+        <a href="../terms-of-use.html">Terms of use</a>
+        <a href="../../konto-loeschen.html#en">Delete account</a>
+        <a href="../../impressum.html" hreflang="de" lang="de">Impressum</a>
+        <p class="trademark">Google Play and the Google Play logo are trademarks of Google LLC.</p>
+      </footer>
+    </div>
+  </body>
+</html>

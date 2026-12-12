@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every public page of the site with its address on labform.de. Add new pages here. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://labform.de/</loc></url>
+  <url><loc>https://labform.de/en/</loc></url>
+  <url><loc>https://labform.de/kalorienrechner/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://labform.de/en/calorie-calculator/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://labform.de/datenschutz.html</loc></url>
+  <url><loc>https://labform.de/abo-bedingungen.html</loc></url>
+  <url><loc>https://labform.de/nutzungsbedingungen.html</loc></url>
+  <url><loc>https://labform.de/konto-loeschen.html</loc></url>
+  <url><loc>https://labform.de/impressum.html</loc></url>
+  <url><loc>https://labform.de/en/privacy.html</loc></url>
+  <url><loc>https://labform.de/en/terms.html</loc></url>
+  <url><loc>https://labform.de/en/terms-of-use.html</loc></url>
+</urlset>

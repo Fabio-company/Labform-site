@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kalorienrechner für Krafttraining: Bedarf &amp; Makros | Labform</title>
+    <meta
+      name="description"
+      content="Kalorienbedarf fürs Krafttraining berechnen: Erhaltung, Ziel für Muskelaufbau oder Diät und Makros in Gramm. Kostenlos, ohne Anmeldung, im Browser."
+    />
+    <meta name="theme-color" content="#121212" />
+    <link rel="canonical" href="https://labform.de/kalorienrechner/" />
+    <link rel="alternate" hreflang="de" href="https://labform.de/kalorienrechner/" />
+    <link rel="alternate" hreflang="en" href="https://labform.de/en/calorie-calculator/" />
+    <link rel="alternate" hreflang="x-default" href="https://labform.de/en/calorie-calculator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Labform" />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:title" content="Kalorienrechner für Krafttraining: Bedarf &amp; Makros" />
+    <meta
+      property="og:description"
+      content="Erhaltungsbedarf mit Spanne, Tagesziel für Muskelaufbau oder Diät und Protein, Fett und Kohlenhydrate in Gramm – mit denselben Formeln wie die App Labform."
+    />
+    <meta property="og:url" content="https://labform.de/kalorienrechner/" />
+    <meta property="og:image" content="https://labform.de/img/og-labform.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Labform: Training, Ernährung, Erholung und Blutwerte in einer App." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../labform-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../site.css" />
+    <!-- Without JavaScript the form could only be sent to the server (entries in the address): hidden, the text stays. -->
+    <noscript><style>#rechner { display: none; }</style></noscript>
+    <!-- The calculator: the app's own functions (src/site/, npm run site:calculator). Runs only in the browser. -->
+    <script src="rechner.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://labform.de/kalorienrechner/#rechner",
+            "name": "Kalorienrechner für Krafttraining",
+            "url": "https://labform.de/kalorienrechner/",
+            "inLanguage": "de",
+            "description": "Berechnet Erhaltungsbedarf mit Spanne, Tagesziel für Muskelaufbau, Halten oder Abnehmen und Protein, Fett und Kohlenhydrate in Gramm. Die Eingaben bleiben im Browser.",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Alle (im Browser)",
+            "browserRequirements": "Benötigt JavaScript",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+            "publisher": { "@type": "Organization", "name": "Labform", "url": "https://labform.de/" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Labform", "item": "https://labform.de/" },
+              { "@type": "ListItem", "position": 2, "name": "Kalorienrechner", "item": "https://labform.de/kalorienrechner/" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Wie genau ist der Kalorienrechner?",
+                "acceptedAnswer": { "@type": "Answer", "text": "So genau, wie eine Formel sein kann: Bei den meisten Menschen liegt der echte Bedarf innerhalb der angezeigten Spanne von ±10 %, bei manchen auch daneben. Sicher wird die Zahl erst durch deinen Gewichtstrend nach zwei bis drei Wochen." }
+              },
+              {
+                "@type": "Question",
+                "name": "Wie viele Kalorien brauche ich für den Muskelaufbau?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Etwas mehr als deinen Erhaltungsbedarf. Der Rechner plant 0,25 oder 0,5 % deines Körpergewichts Zunahme pro Woche ein, bei 80 kg also etwa 220 oder 440 kcal über der Erhaltung. Wer schon länger trainiert, nimmt besser das langsamere Tempo." }
+              },
+              {
+                "@type": "Question",
+                "name": "Wie schnell sollte ich in der Diät abnehmen?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Für Kraftsportler sind 0,5 bis 1 % des Körpergewichts pro Woche üblich; 0,5 % schont die Muskeln am besten. Der Rechner zieht höchstens 25 % vom Erhaltungsbedarf ab und setzt mindestens 1.200 kcal (Frauen) bzw. 1.500 kcal (Männer) oder deinen Grundumsatz an, wenn der höher ist; unter 800 kcal geht er nie." }
+              },
+              {
+                "@type": "Question",
+                "name": "Wie viel Protein brauche ich beim Krafttraining?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Die meisten Studien sehen den Nutzen für den Muskelaufbau bis etwa 1,6 g pro kg Körpergewicht, mit Luft nach oben bis 2,2 g. Der Rechner plant 1,8 bis 2,4 g pro kg ein, in der Diät etwas mehr." }
+              },
+              {
+                "@type": "Question",
+                "name": "Brauche ich an Trainingstagen mehr Kalorien?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Ein Training verbraucht je nach Dauer und Härte meist 150 bis 400 kcal zusätzlich. Der Rechner verteilt das über die Woche, damit du ein gleichbleibendes Tagesziel hast. Für Gewicht und Muskeln zählt vor allem die Summe der Woche." }
+              },
+              {
+                "@type": "Question",
+                "name": "Werden meine Eingaben gespeichert oder gesendet?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Nein. Der Rechner läuft vollständig in deinem Browser. Er sendet nichts, speichert nichts und setzt keine Cookies; nach dem Schließen der Seite sind die Eingaben weg." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../"><img src="../labform-icon.svg" alt="" width="36" height="36" />Labform</a>
+        <nav class="site-nav" aria-label="Hauptnavigation">
+          <a href="./" aria-current="page">Kalorienrechner</a>
+          <a class="lang" href="../en/calorie-calculator/" hreflang="en" lang="en">English</a>
+        </nav>
+      </header>
+
+      <main class="calc-page">
+        <section class="calc-intro" aria-labelledby="calc-title">
+          <h1 id="calc-title">Kalorienrechner für Krafttraining</h1>
+          <p class="calc-lead">
+            Dein Erhaltungsbedarf, dein Tagesziel für Muskelaufbau oder Diät und deine Makros in Gramm – mit Training und
+            Schritten einzeln gerechnet.
+          </p>
+          <p class="calc-privacy">Deine Eingaben bleiben in deinem Browser: Nichts wird gesendet oder gespeichert.</p>
+        </section>
+
+        <noscript>
+          <p class="calc-noscript">
+            Der Rechner braucht JavaScript. Ohne JavaScript kannst du unten nachlesen, wie er rechnet, und die Formeln
+            selbst anwenden.
+          </p>
+        </noscript>
+
+        <form id="rechner" class="calc" novalidate aria-labelledby="calc-form-title">
+          <h2 id="calc-form-title" class="visually-hidden">Deine Angaben</h2>
+
+          <fieldset class="calc-group">
+            <legend>Über dich</legend>
+            <div class="field field--wide">
+              <span class="field-label" id="sex-label">Geschlecht</span>
+              <div class="segments" role="radiogroup" aria-labelledby="sex-label" aria-describedby="sex-error">
+                <label class="segment"><input type="radio" name="sex" value="male" /><span>Männlich</span></label>
+                <label class="segment"><input type="radio" name="sex" value="female" /><span>Weiblich</span></label>
+                <label class="segment"><input type="radio" name="sex" value="unspecified" /><span>Keine Angabe</span></label>
+              </div>
+              <p class="field-hint">„Keine Angabe“ nimmt den Mittelwert beider Formeln.</p>
+              <p class="field-error" id="sex-error" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="age">Alter</label>
+                <div class="unit-input">
+                  <input id="age" name="age" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 30" aria-describedby="age-error" />
+                  <span class="unit">Jahre</span>
+                </div>
+                <p class="field-error" id="age-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="height">Größe</label>
+                <div class="unit-input">
+                  <input id="height" name="height" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 178" aria-describedby="height-error" />
+                  <span class="unit">cm</span>
+                </div>
+                <p class="field-error" id="height-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="weight">Gewicht</label>
+                <div class="unit-input">
+                  <input id="weight" name="weight" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 80,5" aria-describedby="weight-error" />
+                  <span class="unit">kg</span>
+                </div>
+                <p class="field-error" id="weight-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="bodyFat">Körperfett <span class="optional">(optional)</span></label>
+              <div class="unit-input unit-input--short">
+                <input id="bodyFat" name="bodyFat" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 18" aria-describedby="bodyFat-hint bodyFat-error" />
+                <span class="unit">%</span>
+              </div>
+              <p class="field-hint" id="bodyFat-hint">Mit Körperfett und mindestens 2 Trainingstagen pro Woche rechnet der Rechner den Grundumsatz genauer.</p>
+              <p class="field-error" id="bodyFat-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Dein Alltag</legend>
+            <p class="group-lead">Beruf und Alltag ohne Sport – Schritte und Training kommen einzeln dazu.</p>
+            <div class="cards">
+              <label class="card"><input type="radio" name="activity" value="minimal" /><span class="card-title">Kaum Bewegung</span><span class="card-text">z. B. Homeoffice, meist sitzend, unter 3.000 Schritte am Tag</span></label>
+              <label class="card"><input type="radio" name="activity" value="sitting" checked /><span class="card-title">Überwiegend sitzend</span><span class="card-text">z. B. Bürojob, Homeoffice, Studium, viel Autofahren</span></label>
+              <label class="card"><input type="radio" name="activity" value="active" /><span class="card-title">Viel stehend oder gehend</span><span class="card-text">z. B. Verkauf, Pflege, Gastronomie, Werkstatt</span></label>
+              <label class="card"><input type="radio" name="activity" value="heavy" /><span class="card-title">Körperlich schwer</span><span class="card-text">z. B. Bau, Landwirtschaft, Umzüge, Lager</span></label>
+            </div>
+            <div class="field">
+              <label class="field-label" for="steps">Schritte pro Tag</label>
+              <select id="steps" name="steps">
+                <option value="2000">Unter 3.000</option>
+                <option value="4000">3.000–5.000</option>
+                <option value="6250" selected>5.000–7.500</option>
+                <option value="8750">7.500–10.000</option>
+                <option value="11250">10.000–12.500</option>
+                <option value="14000">Über 12.500</option>
+              </select>
+              <p class="field-hint">Im Schnitt, an allen Tagen. Gezählt werden Schritte ab 4.000.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Dein Krafttraining</legend>
+            <div class="field-row field-row--two">
+              <div class="field">
+                <label class="field-label" for="trainingDays">Trainingstage pro Woche</label>
+                <select id="trainingDays" name="trainingDays">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                  <option value="2">2</option>
+                  <option value="3" selected>3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6">6</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="minutes">Dauer je Einheit</label>
+                <select id="minutes" name="minutes">
+                  <option value="30">30 min</option>
+                  <option value="45">45 min</option>
+                  <option value="60" selected>60 min</option>
+                  <option value="75">75 min</option>
+                  <option value="90">90 min</option>
+                  <option value="120">120 min</option>
+                </select>
+              </div>
+            </div>
+            <p class="field-hint">Die Zeit fürs Training, ohne Umziehen und Duschen.</p>
+            <div class="field field--wide">
+              <span class="field-label" id="intensity-label">Intensität</span>
+              <div class="segments" role="radiogroup" aria-labelledby="intensity-label">
+                <label class="segment"><input type="radio" name="intensity" value="normal" checked /><span>Normal</span></label>
+                <label class="segment"><input type="radio" name="intensity" value="hard" /><span>Schwer</span></label>
+              </div>
+              <p class="field-hint">Normal: mehrere Übungen mit 8–15 Wiederholungen, normale Pausen. Schwer: vor allem schwere Grundübungen wie Kniebeugen und Kreuzheben.</p>
+            </div>
+          </fieldset>
+
+          <fieldset class="calc-group">
+            <legend>Dein Ziel</legend>
+            <div class="segments segments--three" role="radiogroup" aria-label="Ziel">
+              <label class="segment"><input type="radio" name="direction" value="maintain" checked /><span>Halten</span></label>
+              <label class="segment"><input type="radio" name="direction" value="gain" /><span>Muskelaufbau</span></label>
+              <label class="segment"><input type="radio" name="direction" value="lose" /><span>Abnehmen</span></label>
+            </div>
+            <div class="field" id="rate-field" hidden>
+              <label class="field-label" for="rate">Tempo</label>
+              <select id="rate" name="rate">
+                <option value="0.5" selected>0,5 % pro Woche</option>
+                <option value="0.75">0,75 % pro Woche</option>
+                <option value="1">1 % pro Woche</option>
+              </select>
+              <p class="field-hint">In Prozent deines Körpergewichts pro Woche. Abnehmen: 0,5 % schont die Muskeln am besten. Muskelaufbau: Wer schon länger trainiert, baut mit 0,25 % weniger Fett mit auf.</p>
+            </div>
+          </fieldset>
+
+          <div class="calc-submit">
+            <button type="submit" class="button button--nutrition" disabled>Berechnen</button>
+            <p class="form-error" id="form-error" aria-live="polite"></p>
+          </div>
+        </form>
+
+        <div id="ergebnis" class="calc-output" hidden></div>
+        <p id="ergebnis-status" class="visually-hidden" aria-live="polite"></p>
+
+        <aside class="calc-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">Mit Labform dranbleiben: Tagebuch und Ziele aus denselben Formeln</h2>
+          <p>
+            Jede Formel schätzt nur. In der App Labform trägst du kostenlos ein, was du isst und wiegst, und bekommst deine
+            Ziele aus denselben Formeln wie hier; im Wochen-Check-in siehst du, wie Kalorien und Gewichtstrend
+            zusammenpassen. Mit Labform Pro passt sich dein Kalorienziel auf Wunsch jede Woche an dein echtes Gewicht an.
+          </p>
+          <div class="get">
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.amini.formkurve">
+              <img src="../img/google-play-badge-de.png" alt="Jetzt bei Google Play" width="646" height="250" loading="lazy" />
+            </a>
+            <p class="note">Für Android 8 und neuer.</p>
+          </div>
+        </aside>
+
+        <article class="calc-article doc" aria-labelledby="how-title">
+          <p class="byline">
+            Von <!-- owner:name -->Fabio Amini<!-- /owner:name -->, Labform · <time datetime="2026-12-11">11. Dezember 2026</time>
+          </p>
+
+          <h2 id="how-title">So rechnet der Kalorienrechner</h2>
+          <p>
+            Dein Kalorienbedarf setzt sich aus vier Teilen zusammen, die der Rechner einzeln ausweist: Grundumsatz, Alltag,
+            Schritte und Training. Getrennt gerechnet zählt nichts doppelt – ein häufiger Fehler, wenn man einen hohen
+            Aktivitätsfaktor wählt und das Training noch einmal obendrauf rechnet.
+          </p>
+          <p>
+            <strong>Grundumsatz.</strong> Das ist die Energie, die dein Körper in Ruhe braucht. Der Rechner nutzt die Formel
+            von Mifflin-St Jeor: 10 × Gewicht in kg + 6,25 × Größe in cm − 5 × Alter, für Männer + 5, für Frauen − 161; bei
+            „Keine Angabe“ der Mittelwert beider. Sie gilt in Vergleichsstudien als die genaueste der einfachen Formeln. Wer
+            sein Körperfett kennt und mindestens zweimal pro Woche trainiert, bekommt den Mittelwert aus Mifflin-St Jeor und
+            der Formel von Cunningham (500 + 22 × fettfreie Masse). Cunningham rechnet mit der Muskelmasse statt mit dem
+            Gesamtgewicht und passt deshalb besser zu Menschen mit viel Muskulatur. Den Mittelwert nimmt der Rechner, weil
+            Körperfettwaagen um mehrere Prozentpunkte danebenliegen können.
+          </p>
+          <p>
+            <strong>Alltag.</strong> Beruf und Alltag ohne Sport stecken im PAL-Wert (physical activity level), mit dem der
+            Grundumsatz malgenommen wird: 1,3 für kaum Bewegung, 1,4 für überwiegend sitzend, 1,5 für viel Stehen oder
+            Gehen, 1,7 für körperlich schwere Arbeit. Die Werte liegen bewusst niedriger als in vielen Tabellen, denn dort
+            ist Sport meist schon enthalten. Die Verdauung ist eingerechnet.
+          </p>
+          <p>
+            <strong>Schritte.</strong> Etwa 4.000 Schritte macht fast jeder nebenbei; sie stecken im Alltag. Jeder weitere
+            Schritt zählt extra: rund 0,33 kcal pro kg Körpergewicht und 1.000 Schritte. Bei 80 kg und 10.000 Schritten am
+            Tag sind das etwa 160 kcal.
+          </p>
+          <p>
+            <strong>Training.</strong> Krafttraining wird über seinen MET-Wert aus dem Compendium of Physical Activities
+            gerechnet: 3,5 für normales Training mit mehreren Übungen, 5,0 für schwere Grundübungen. Der Rechner zählt nur
+            den Teil über dem Ruheumsatz, also (MET − 1) × Gewicht × Stunden, und verteilt die Woche auf jeden Tag. Drei
+            Einheiten à 60 Minuten bringen bei 80 kg so im Schnitt knapp 90 kcal am Tag – weniger, als viele denken.
+          </p>
+
+          <h2>Kalorienbedarf für den Muskelaufbau</h2>
+          <p>
+            Muskeln wachsen am besten mit einem kleinen Überschuss. Der Rechner plant eine Zunahme von 0,25 oder 0,5 % des
+            Körpergewichts pro Woche ein. Ein Kilogramm Körpergewicht entspricht dabei rund 7.700 kcal; bei 80 kg und
+            0,5 % sind das etwa 440 kcal über der Erhaltung, bei 0,25 % etwa 220 kcal. Einsteiger bauen schneller Muskeln
+            auf und vertragen das höhere Tempo. Wer schon ein paar Jahre trainiert, legt mit dem langsameren Tempo weniger
+            Fett mit an. Ein größerer Überschuss bringt kaum mehr Muskeln, aber mehr Fett, das du später wieder abbauen
+            musst.
+          </p>
+
+          <h2>Kalorienbedarf für die Diät</h2>
+          <p>
+            Zum Abnehmen zieht der Rechner je nach Tempo 0,5, 0,75 oder 1 % des Körpergewichts pro Woche ab. Langsamer ist
+            für Kraftsportler meist besser: Mit 0,5 % pro Woche bleiben Kraft und Muskeln in Studien am ehesten erhalten.
+            Ein Defizit nimmt höchstens 25 % des Erhaltungsbedarfs, das Tagesziel liegt mindestens bei 1.500 kcal für
+            Männer und 1.200 kcal für Frauen oder beim Grundumsatz, wenn der höher ist. Unter 800 kcal geht der Rechner nie,
+            denn das gilt als sehr kalorienarme Diät, die ärztlich begleitet gehört.
+          </p>
+          <p>
+            Halte in der Diät das Protein hoch und trainiere weiter schwer: Das ist das Signal an den Körper, die Muskeln
+            zu behalten. Für Jugendliche unter 18 bietet der Rechner Abnehmen nur bei deutlichem Übergewicht an und
+            empfiehlt ärztliche Begleitung; ab 65 rechnet er langsamer und mit mindestens 1.000 kcal. Bei einem BMI unter
+            18,5 bietet er kein Abnehmen an.
+          </p>
+
+          <h2>Warum jede Formel nur schätzt</h2>
+          <p>
+            Auch die beste Formel kennt deinen Stoffwechsel nicht. Mifflin-St Jeor liegt bei etwa vier von fünf Menschen
+            innerhalb von 10 % um den gemessenen Grundumsatz, beim Rest auch darüber hinaus (Frankenfield et al. 2005). Dazu kommen Schätzfehler bei
+            Schritten, Training und Alltag. Deshalb zeigt der Rechner eine Spanne von ±10 % um deinen Bedarf.
+          </p>
+          <p>
+            Die bessere Zahl liefert dein Körper: Iss zwei bis drei Wochen lang ungefähr dein Tagesziel und beobachte den
+            Trend deines Gewichts, nicht einzelne Tage – die schwanken durch Wasser und Darminhalt leicht um ein Kilo.
+            Bleibt der Trend beim Halten stabil, passt die Zahl. Steigt oder fällt er, passe in Schritten von 100 bis
+            200 kcal an.
+          </p>
+
+          <h2>Protein im Kraftsport</h2>
+          <p>
+            Für den Muskelaufbau zählt vor allem, dass du genug Protein isst. Eine große Auswertung von Studien (Morton et
+            al. 2018) sieht den Nutzen bis etwa 1,6 g pro kg Körpergewicht, mit Luft nach oben bis 2,2 g. Die International
+            Society of Sports Nutrition nennt 1,4 bis 2,0 g pro kg für Trainierende. In einer Diät darf es mehr sein, weil
+            der Körper dann eher Muskeln abbaut. Der Rechner plant 1,8 bis 2,4 g pro kg ein, beim Abnehmen etwa 2,2 g. Ab
+            einem BMI über 30 bezieht er das Protein auf die fettfreie Masse oder auf das Gewicht bei BMI 25, denn Fettgewebe
+            braucht kaum Protein. Fett plant er mit mindestens 20 % der Kalorien und 0,6 g pro kg ein, die Kohlenhydrate
+            bekommen den Rest – sie sind der Treibstoff für schweres Training.
+          </p>
+          <p class="notice">
+            <strong>Keine medizinische Beratung.</strong> Der Rechner gibt Schätzwerte nach anerkannten Formeln. In
+            Schwangerschaft und Stillzeit, bei Erkrankungen, etwa der Nieren, oder bei einer Essstörung gehört die Planung in
+            ärztliche Hände.
+          </p>
+
+          <section class="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Häufige Fragen</h2>
+            <details>
+              <summary>Wie genau ist der Kalorienrechner?</summary>
+              <p>
+                So genau, wie eine Formel sein kann: Bei den meisten Menschen liegt der echte Bedarf innerhalb der angezeigten
+                Spanne von ±10 %, bei manchen auch daneben. Sicher wird die Zahl erst durch deinen Gewichtstrend nach zwei
+                bis drei Wochen.
+              </p>
+            </details>
+            <details>
+              <summary>Wie viele Kalorien brauche ich für den Muskelaufbau?</summary>
+              <p>
+                Etwas mehr als deinen Erhaltungsbedarf. Der Rechner plant 0,25 oder 0,5 % deines Körpergewichts Zunahme pro
+                Woche ein, bei 80 kg also etwa 220 oder 440 kcal über der Erhaltung. Wer schon länger trainiert, nimmt besser
+                das langsamere Tempo.
+              </p>
+            </details>
+            <details>
+              <summary>Wie schnell sollte ich in der Diät abnehmen?</summary>
+              <p>
+                Für Kraftsportler sind 0,5 bis 1 % des Körpergewichts pro Woche üblich; 0,5 % schont die Muskeln am besten.
+                Der Rechner zieht höchstens 25 % vom Erhaltungsbedarf ab und setzt mindestens 1.200 kcal (Frauen) bzw. 1.500 kcal (Männer) oder deinen Grundumsatz an, wenn der höher ist; unter 800 kcal geht er nie.
+              </p>
+            </details>
+            <details>
+              <summary>Wie viel Protein brauche ich beim Krafttraining?</summary>
+              <p>
+                Die meisten Studien sehen den Nutzen für den Muskelaufbau bis etwa 1,6 g pro kg Körpergewicht, mit Luft nach
+                oben bis 2,2 g. Der Rechner plant 1,8 bis 2,4 g pro kg ein, in der Diät etwas mehr.
+              </p>
+            </details>
+            <details>
+              <summary>Brauche ich an Trainingstagen mehr Kalorien?</summary>
+              <p>
+                Ein Training verbraucht je nach Dauer und Härte meist 150 bis 400 kcal zusätzlich. Der Rechner verteilt das
+                über die Woche, damit du ein gleichbleibendes Tagesziel hast. Für Gewicht und Muskeln zählt vor allem die
+                Summe der Woche.
+              </p>
+            </details>
+            <details>
+              <summary>Werden meine Eingaben gespeichert oder gesendet?</summary>
+              <p>
+                Nein. Der Rechner läuft vollständig in deinem Browser. Er sendet nichts, speichert nichts und setzt keine
+                Cookies; nach dem Schließen der Seite sind die Eingaben weg.
+              </p>
+            </details>
+          </section>
+
+          <h2>Quellen</h2>
+          <ul class="sources">
+            <li>Mifflin MD, St Jeor ST et al. (1990): A new predictive equation for resting energy expenditure in healthy individuals. American Journal of Clinical Nutrition.</li>
+            <li>Cunningham JJ (1980): A reanalysis of the factors influencing basal metabolic rate in normal adults. American Journal of Clinical Nutrition.</li>
+            <li>Frankenfield D, Roth-Yousey L, Compher C (2005): Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. Journal of the American Dietetic Association.</li>
+            <li>FAO/WHO/UNU (2004): Human energy requirements. Report of a Joint FAO/WHO/UNU Expert Consultation.</li>
+            <li>Herrmann SD et al. (2024): 2024 Adult Compendium of Physical Activities. Journal of Sport and Health Science.</li>
+            <li>Jäger R et al. (2017): International Society of Sports Nutrition Position Stand: protein and exercise. Journal of the International Society of Sports Nutrition.</li>
+            <li>Morton RW et al. (2018): A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength. British Journal of Sports Medicine.</li>
+            <li>Helms ER et al. (2014): Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation. Journal of the International Society of Sports Nutrition.</li>
+            <li>Iraki J et al. (2019): Nutrition recommendations for bodybuilders in the off-season. Sports.</li>
+            <li>Delegierte Verordnung (EU) 2017/1798: Tagesrationen für gewichtskontrollierende Ernährung (800 bis 1.200 kcal; darunter sehr kalorienarme Kost).</li>
+          </ul>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <a href="../">Startseite</a>
+        <a href="../datenschutz.html">Datenschutzerklärung</a>
+        <a href="../abo-bedingungen.html">Abo-Bedingungen</a>
+        <a href="../nutzungsbedingungen.html">Nutzungsbedingungen</a>
+        <a href="../konto-loeschen.html">Konto löschen</a>
+        <a href="../impressum.html">Impressum</a>
+        <p class="trademark">Google Play und das Google Play-Logo sind Marken von Google LLC.</p>
+      </footer>
+    </div>
+  </body>
+</html>

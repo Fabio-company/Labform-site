@@ -415,3 +415,666 @@ a:hover {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* ===== Calorie calculator (kalorienrechner/, en/calorie-calculator/), ported from the app repo ===== */
+:root {
+  /* The app's colour of the nutrition area (apricot), the calculator's accent: 9.4:1 on --bg. */
+  --nutrition: #ff9a52;
+  --error: #ff8a80;
+}
+
+/* Header with a navigation: the nav sits at the right of the brand, the language link inside it. */
+.site-header:has(.site-nav) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.site-nav .lang {
+  float: none;
+  margin-top: 0;
+}
+
+/* The calorie calculator from the start pages' hero: a compact link under the badge, so the badge stays in view. */
+.hero-calc {
+  position: relative;
+  margin: 0.25rem 0 0;
+}
+
+.hero-calc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--nutrition);
+  font-weight: 700;
+}
+
+.hero-calc-link::after {
+  content: '→';
+  margin-left: 0.4em;
+}
+
+.hero-calc-link:hover {
+  color: var(--text);
+}
+
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  /* Dark text on the accent: 4.8:1, white would be 3.9:1. */
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-text);
+  color: var(--bg);
+}
+
+.doc .byline {
+  margin: 0 0 1.75rem;
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.doc .notice {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--warn);
+  background: var(--surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.doc .sources {
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+/* Calorie calculator (kalorienrechner/, en/calorie-calculator/): the form, the result, the app and the article. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.calc-page {
+  padding-bottom: 2rem;
+}
+
+.calc-intro h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  line-height: 1.08;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.015em;
+}
+
+.calc-lead {
+  max-width: 36rem;
+  margin: 0.6rem 0 0;
+  color: var(--dim);
+}
+
+.calc-privacy {
+  margin: 0.4rem 0 0;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.calc-noscript {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--warn);
+  background: var(--surface);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.calc {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.calc-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 1.1rem;
+  border: 0;
+}
+
+.calc-group + .calc-group {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.calc-group legend {
+  /* Floated, so the separator line of the group stays above the legend instead of running through it. */
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  color: var(--nutrition);
+}
+
+.calc-group legend + * {
+  clear: both;
+}
+
+.group-lead,
+.field-hint {
+  margin: 0.35rem 0 0;
+  color: var(--dim);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.group-lead {
+  margin: 0 0 0.75rem;
+}
+
+.field {
+  min-width: 0;
+  margin-top: 0.85rem;
+}
+
+.field:first-of-type {
+  margin-top: 0;
+}
+
+.field-row {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.field-row .field {
+  margin-top: 0;
+}
+
+.field-row--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--dim);
+  font-weight: 400;
+}
+
+.calc input[type='text'],
+.calc select {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #6e6a78;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.calc select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--dim) 50%), linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 50%, calc(100% - 0.7rem) 50%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+.calc option:disabled {
+  color: #6f6b78;
+}
+
+.calc input[type='text']:focus-visible,
+.calc select:focus-visible {
+  outline: 2px solid var(--nutrition);
+  outline-offset: 1px;
+  border-color: var(--nutrition);
+}
+
+.calc input::placeholder {
+  color: #77737f;
+}
+
+.calc [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.unit-input {
+  position: relative;
+}
+
+.unit-input input[type='text'] {
+  padding-right: 2.6rem;
+}
+
+.unit-input .unit {
+  position: absolute;
+  top: 50%;
+  right: 0.7rem;
+  transform: translateY(-50%);
+  color: var(--dim);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.unit-input--short {
+  max-width: 9rem;
+}
+
+.field-error,
+.form-error {
+  margin: 0.3rem 0 0;
+  color: var(--error);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.field-error:empty,
+.form-error:empty {
+  display: none;
+}
+
+/* Choices: radio buttons as segments or cards, at least 44 px high. The input stays for keyboards and screen readers. */
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.segment,
+.card {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment {
+  flex: 1 1 auto;
+}
+
+.segment input,
+.card input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #6e6a78;
+  border-radius: 0.6rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.segment input:checked + span,
+.card input:checked ~ .card-title {
+  color: var(--nutrition);
+}
+
+.segment input:checked + span {
+  border-color: var(--nutrition);
+  background: rgba(255, 154, 82, 0.12);
+  font-weight: 600;
+}
+
+.segment input:focus-visible + span,
+.card:has(input:focus-visible) {
+  outline: 2px solid var(--nutrition);
+  outline-offset: 2px;
+}
+
+.segment input[aria-invalid='true'] + span {
+  border-color: var(--error);
+}
+
+.cards {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.card {
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #6e6a78;
+  border-radius: 0.6rem;
+}
+
+.card:has(input:checked) {
+  border-color: var(--nutrition);
+  background: rgba(255, 154, 82, 0.12);
+}
+
+.card-title {
+  display: block;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card-text {
+  display: block;
+  color: var(--dim);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.calc-submit {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.button--nutrition {
+  min-height: 2.875rem;
+  min-width: 10rem;
+  border: 0;
+  background: var(--nutrition);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button--nutrition:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button--nutrition:hover:not(:disabled) {
+  background: #ffb47f;
+}
+
+.button--nutrition:focus-visible {
+  outline-color: var(--nutrition);
+}
+
+/* The result. */
+.calc-output {
+  margin-top: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+.result-stale {
+  opacity: 0.45;
+}
+
+.result {
+  padding: 1rem;
+  border: 1px solid var(--nutrition);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.result > section {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.result-top {
+  display: grid;
+  gap: 1rem;
+}
+
+.result-top section + section {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.result-label {
+  margin: 0;
+  color: var(--dim);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.result-kcal {
+  margin: 0.1rem 0 0;
+  font-size: 1.125rem;
+  color: var(--dim);
+}
+
+.result-number {
+  color: var(--nutrition);
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 800;
+  font-stretch: 108%;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-kcal--small .result-number {
+  color: var(--text);
+  font-size: 2rem;
+}
+
+.result-sub {
+  margin: 0.2rem 0 0;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+.result-notes {
+  margin-top: 1rem;
+  padding: 0.75rem 0.95rem;
+  border-left: 3px solid var(--warn);
+  background: var(--bg);
+  border-radius: 0 0.5rem 0.5rem 0;
+  font-size: 0.9375rem;
+}
+
+.result-notes p {
+  margin: 0;
+}
+
+.result-notes p + p {
+  margin-top: 0.5rem;
+}
+
+.macro-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* On phones one row per macro (name, grams, percent); from 30rem three tiles side by side. */
+.macro {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  background: var(--bg);
+  border-left: 3px solid var(--line);
+}
+
+.macro--protein {
+  border-left-color: var(--nutrition);
+}
+
+.macro .macro-name {
+  flex: 1;
+}
+
+.macro-name {
+  color: var(--dim);
+  font-size: 0.9375rem;
+}
+
+.macro-grams {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.macro-pct {
+  color: var(--dim);
+  font-size: 0.8125rem;
+}
+
+.parts {
+  margin: 0.5rem 0 0;
+}
+
+.part {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.part dt {
+  font-weight: 600;
+}
+
+.part-hint {
+  display: block;
+  color: var(--dim);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.part dd {
+  margin: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-observe {
+  margin: 1rem 0 0;
+  color: var(--dim);
+  font-size: 0.875rem;
+}
+
+/* The app, after the result. */
+.calc-cta {
+  margin-top: 2rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+
+.calc-cta h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  font-stretch: 106%;
+}
+
+.calc-cta > p {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--dim);
+}
+
+.calc-cta .get {
+  margin-top: 1rem;
+}
+
+/* The article under the calculator. */
+.calc-article {
+  padding-top: 2rem;
+}
+
+.calc-article .faq {
+  padding: 1rem 0 0.5rem;
+}
+
+.calc-article .faq h2 {
+  margin: 2.25rem 0 1rem;
+}
+
+.calc-article .sources {
+  padding-left: 1.2em;
+  overflow-wrap: anywhere;
+}
+
+
+@media (min-width: 30rem) {
+  .macro-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .macro {
+    flex-direction: column;
+    gap: 0;
+    padding: 0.6rem 0.75rem;
+    border-left: 0;
+    border-top: 3px solid var(--line);
+  }
+
+  .macro--protein {
+    border-top-color: var(--nutrition);
+  }
+
+  .macro-name {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .calc,
+  .result {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .result-top {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .result-top section + section {
+    padding-top: 0;
+    padding-left: 1.5rem;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
