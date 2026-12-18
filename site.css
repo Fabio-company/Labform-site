@@ -369,7 +369,8 @@ a:hover {
   font-size: 0.9375rem;
 }
 
-.site-footer .trademark {
+.site-footer .trademark,
+.site-footer .footer-note {
   flex-basis: 100%;
   margin: 0.5rem 0 0;
   font-size: 0.8125rem;
